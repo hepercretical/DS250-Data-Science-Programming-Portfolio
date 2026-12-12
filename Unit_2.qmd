@@ -1,10 +1,8 @@
 ---
-title: "about me"
-subtitle: "my data science portfolio"
+title: "Unit 2"
+subtitle: "JSON and Data Wrongling"
 # use quarto markdown to 
 ---
 
-# Title 1 Header
-## Title 2 Header
-
-[MarkDown Basics](https://quarto.org/docs/authoring/markdown-basics.html#links-images)
+# Unit 2
+Unit 2 covers tasks about cleaning messy data and dealing with missing data from an assortment of flight data from airports across the United States. The analysis helps compare different measures of airport data agaainst eachother and the same data against other airports.

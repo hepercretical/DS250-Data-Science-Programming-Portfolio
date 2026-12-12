@@ -1,11 +1,8 @@
 ---
-title: "about me"
-subtitle: "my data science portfolio"
+title: "Unit 5"
+subtitle: "Regex and Validation"
 # use quarto markdown to 
 ---
 
-# Title 1 Header
-## Title 2 Header
-
-[MarkDown Basics](https://quarto.org/docs/authoring/markdown-basics.html#links-images)
-
+# Unit 5
+Unit 5 brings all of the ideas of previous units together and introduces the use of regex or regular expressions for data validation. In this instance, data about survey data concerning star wars movies and characters is being analyzed and validated to see if it matches up with the findings of an article which cites the data used for the article.

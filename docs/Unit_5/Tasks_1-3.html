@@ -4061,7 +4061,7 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 <style type="text/css"></style>
 </head>
 
-<body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-sidebar docked nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -4265,7 +4265,7 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 <span class="menu-text">Unit 4</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../Unit_5.html"> 
+    <a class="nav-link active" href="../Unit_5.html" aria-current="page"> 
 <span class="menu-text">Unit 5</span></a>
   </li>  
   <li class="nav-item">
@@ -4279,18 +4279,28 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 </div>
       </div> <!-- /container-fluid -->
     </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../Unit_5/Tasks_1-3.html">Tasks 1, 2, and 3</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
 </header>
 <!-- content -->
 <header id="title-block-header" class="quarto-title-block default page-columns page-full">
   <div class="quarto-title-banner page-columns page-full">
-    <div class="quarto-title column-page">
+    <div class="quarto-title column-page-right">
       <div class="quarto-title-block"><div><h1 class="title">Client Report - Star Wars for Dummies</h1><button type="button" class="btn code-tools-button dropdown-toggle" id="quarto-code-tools-menu" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi"></i> See code</button><ul class="dropdown-menu dropdown-menu-end" aria-labelelledby="quarto-code-tools-menu"><li><a id="quarto-show-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Show All Code</a></li><li><a id="quarto-hide-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Hide All Code</a></li></ul></div></div>
             <p class="subtitle lead">Unit 5 Task 3</p>
                       </div>
   </div>
     
   
-  <div class="quarto-title-meta column-page">
+  <div class="quarto-title-meta column-page-right">
 
       <div>
       <div class="quarto-title-meta-heading">Author</div>
@@ -4306,11 +4316,32 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
   
   </header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
 <!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Unit_5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Unit 5</span></a>
+  </div>
+</li>
+        <li class="px-0"><hr class="sidebar-divider hi "></li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Unit_5/Tasks_1-3.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Tasks 1, 2, and 3</span></a>
+  </div>
+</li>
+        <li class="px-0"><hr class="sidebar-divider hi "></li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
     </div>
 <!-- main -->
-<main class="content quarto-banner-title-block column-page" id="quarto-document-content">
+<main class="content quarto-banner-title-block column-page-right" id="quarto-document-content">
 
 
 
@@ -4326,7 +4357,7 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
   <li><a href="#conclusion" id="toc-conclusion">Conclusion</a></li>
   </ul>
 </nav>
-<div id="c861e177" class="cell" data-execution_count="1">
+<div id="c8a68a6f" class="cell" data-execution_count="1">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> polars <span class="im">as</span> pl </span>
@@ -4343,7 +4374,7 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 <!-- The first 10 rows are not part of the datset we need.
 
 The columns headers are split across two rows. We need to clean and simplify the column headers-->
-<div id="df3b9469" class="cell" data-execution_count="2">
+<div id="f3591ab9" class="cell" data-execution_count="2">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Read in and tidy up the first row</span></span>
@@ -4379,7 +4410,7 @@ The columns headers are split across two rows. We need to clean and simplify the
 </details>
 </div>
 <!-- Combine series q and a into one series to be used as column names-->
-<div id="13211a5d" class="cell" data-execution_count="3">
+<div id="f5e75ee6" class="cell" data-execution_count="3">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> pl.Series(pl.read_csv(data_url, skip_rows <span class="op">=</span> <span class="dv">11</span>, n_rows<span class="op">=</span><span class="dv">1</span>, has_header<span class="op">=</span><span class="va">False</span>, encoding <span class="op">=</span> <span class="st">&#39;utf8-lossy&#39;</span>).row(<span class="dv">0</span>))</span>
@@ -4393,7 +4424,7 @@ The columns headers are split across two rows. We need to clean and simplify the
 <span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<div id="8b99f099" class="cell" data-execution_count="4">
+<div id="6689f3ff" class="cell" data-execution_count="4">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Now combine the two series, each of which contains part of the desired column header</span></span>
@@ -4422,7 +4453,7 @@ The columns headers are split across two rows. We need to clean and simplify the
 <p><strong>1. Load the survey data.</strong> The setup to load the survey uses the code provided above to clean the data and create column names. The data can then be read and used properly for the remaineder of the tasks.</p>
 <p><strong>2. Reconstruct respondent names.</strong> A regex is used in order to look at the patterns of different email addresses and extract the different parts of the email address that are the most likely to be the first and last names of the respondents. The regex looks for common patterns in the email addresses throughout the data.</p>
 <p><strong>3. Count responses by email domain.</strong> Since the email_domain is extracted from the email address as part of the regex to reconstruct respondent names, those email domains can be counted up to see exactly how many of each domain was used in the survey by respondants.</p>
-<div id="478a19d4" class="cell" data-execution_count="5">
+<div id="fa9ff9c4" class="cell" data-execution_count="5">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> IPython.display <span class="im">import</span> display</span>
@@ -4597,7 +4628,7 @@ white-space: pre-wrap;
 <p>Education is ordered from 0 (less than high school) to 4 (graduate degree). Making it easier for machine learning to tell if educaiton is higher or lower.</p>
 <p>Character ratings range from 0 (very unfavorable) to 4 (very favorable), with neutral at 2. This like education, helps the machine learning to tell if the character rating is higher or lower.</p>
 <p>Data that doesn’t fit the specified ranges or rules is left missing.</p>
-<div id="33d2d279" class="cell" data-execution_count="6">
+<div id="82db63a6" class="cell" data-execution_count="6">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> IPython.display <span class="im">import</span> display</span>
@@ -4756,7 +4787,7 @@ white-space: pre-wrap;
 <p><strong>Core Task 3 — Star Wars for Dummies</strong></p>
 <p><strong>1. Prepare the predictors and target.</strong> Only 674 reported household income. The data is now read as 0 for income below $50,000 and 1 for income of $50,000 or more. The model excludes the 161 viewers with unknown income, as well as respondent identifiers, contact fields, and the income amount used to create the target. The preprocessing pipeline one-hot encodes every remaining text predictor. A missing text response gets its own category. Missing numeric values use training-set medians.</p>
 <p><strong>2. Train and evaluate the model.</strong> The random forest with a 70/30 split preserves similar income-group proportions in both sets. The model learns the encoding, imputation, and trees from the training responses. It correctly classified 134 of 203 responses, 66.0% accuracy.</p>
-<div id="267c8fbe" class="cell" data-execution_count="7">
+<div id="8661efca" class="cell" data-execution_count="7">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> IPython.display <span class="im">import</span> display</span>
@@ -4898,7 +4929,7 @@ Majority-class baseline accuracy: 64.0%</code></pre>
 <p><strong>Respondent contacts.</strong> The first table shows the first five inferred names and email addresses. The domain counts cover all 1,186 course-provided addresses. This suggests that the survey’s data can be effective in extracting information from the respondents.</p>
 <p><strong>Survey validation.</strong> The character chart uses the 834 respondents who rated at least one character. Each percentage uses the number of responses for that character, including “Unfamiliar.” The viewing chart uses the 835 respondents who checked at least one film. The local data give 673 of 835 viewers for <em>The Phantom Menace</em>, or 80.6% (81% rounded), compared with 80% in the supplied figure. The other five viewing percentages and all 56 rounded character percentages match the figures.</p>
 <p><strong>Household income predictions.</strong> The random forest reached 66.0% accuracy on 203 held-out responses, compared with 64.0% for the majority-class baseline. The sample shows the actual and predicted income groups, plus the model’s estimated probability of income at or above $50,000. Respondent IDs identify the sample rows and are excluded from the predictors. This shows that the data from the survey suggests a minor link to income as how respondants answered the questions can help a machine learning model predict if a respondant earns more or less than $50,000 per year with a 66% success rate which is better than a 50% rate if blind guessing was involved.</p>
-<div id="78da3cfa" class="cell" data-execution_count="8">
+<div id="a3f108b3" class="cell" data-execution_count="8">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> IPython.display <span class="im">import</span> display</span>
@@ -5256,7 +5287,7 @@ white-space: pre-wrap;
 //# sourceMappingURL=lets-plot.js.map</script>
    
    
-          <div id="UOUjEf"></div>
+          <div id="cJNwRe"></div>
    <script type="text/javascript" data-lets-plot-script="plot">
    
    (function() {
@@ -5281,7 +5312,7 @@ white-space: pre-wrap;
        };
    }
    
-   const containerDiv = document.getElementById("UOUjEf");
+   const containerDiv = document.getElementById("cJNwRe");
    let fig = null;
    
    function renderPlot() {
@@ -5733,7 +5764,7 @@ white-space: pre-wrap;
 //# sourceMappingURL=lets-plot.js.map</script>
    
    
-          <div id="pM5Kce"></div>
+          <div id="rS5qBz"></div>
    <script type="text/javascript" data-lets-plot-script="plot">
    
    (function() {
@@ -5758,7 +5789,7 @@ white-space: pre-wrap;
        };
    }
    
-   const containerDiv = document.getElementById("pM5Kce");
+   const containerDiv = document.getElementById("rS5qBz");
    let fig = null;
    
    function renderPlot() {

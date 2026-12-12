@@ -1,89 +1,64 @@
 ---
 layout: cv
-title: Isaac Newtons's CV
+title: Talmage Trebilcock's CV
 ---
-# Isaac Newton
-Physicist, Mathematician, Cambridge professor.
+# Talmage Trebilcock
+Student of Cybersecurity
 
 <div id="webaddress">
-<a href="isaac@applesdofall.org">isaac@applesdofall.org</a>
-| <a href="http://en.wikipedia.org/wiki/Isaac_Newton">My wikipedia page</a>
+<a href="talmagescott123@gmail.com">talmagescott123@gmail.com</a>
+| <a href="https://www.linkedin.com/in/trebilcock/">My LinkedIn Page</a>
 </div>
-
 
 ## Currently
 
-Standing on the shoulders of giants
+Studying Cybersecurity at Brigham Young University - Idaho
 
-### Specialized in
+### Specializing in
 
-Laws of motion, gravitation, minting coins, disliking [Robert Hooke](http://en.wikipedia.org/wiki/Robert_Hooke)
+Programming Fundamentals | Software Engineering
+Agentic Programming | Prompt Engineering
+Crisis Managment | Software
 
+## Educaiton
 
-### Research interests
+`Expectged in 12/2028`
+__Brigham Young University - Idaho__, Rexburg, ID
+Bachelor of Science in Cybersecurity
 
-Cooling, power series, optics, alchemy, planetary motions, apples.
+- Relevant course work: Programming with Classes, Programming with Data Structures, Databases, Web Fundamentals, Linux, and Technical Teamwork.
+- Recipient of the BYU-I and BYU-I Avademic Scholarships
+- GPA: 3.91
 
-
-## Education
-
-`1654-1660`
-__The King's School, Grantham.__
-
-`June 1661 - now`
-__Trinity College, Cambridge__
-
-- Sizar
-
-`1667 - death`
-__Trinity College, Cambridge__
-
-- Fellow
-
-
-
-## Awards
-
-`2012`
-President, *Royal Society*, London, UK
-
-Associate, *French Academy of Science*, Paris, France
-
-
-
-## Publications
-
-<!-- A list is also available [online](http://scholar.google.co.uk/citations?user=LTOTl0YAAAAJ) -->
-
-### Journals
-
-`1669`
-Newton Sir I, De analysi per æquationes numero terminorum infinitas. 
-
-`1669`
-Lectiones opticæ.
-
-etc. etc. etc.
-
-### Patents
-
-`2012`
-Infinitesimal calculus for solutions to physics problems, [SMBC](http://www.techdirt.com/articles/20121011/09312820678/if-patents-had-been-around-time-newton.shtml) patent 001
-
+____
 
 ## Occupation
 
-`1600`
-__Royal Mint__, London
+`04/2022 - 09/2026`
+__Seasonal Summer Lifeguard Manager__, Roswell, GA
 
-- Warden
-- Minted coins
+- Collaborated with the guard team during high-stress situations, including sudden medical emergencies.
+- Conducted hourly pool chemistry tests and performed weekly pol maintenance to ensure safge swimming conditions.
+- Initiated and executed a reorganization of employee workspaces and storage areas to enhance efficiency after years of neglect.
 
-`1600`
-__Lucasian professor of Mathematics__, Cambridge University
+`01/2026 - 04/2026`
+__Assistant Electrician__, Roswell, GA
 
+- Delivered quality service for four residential remodel and renocation projects during the rough-in phase.
+- Pulled wire and prepared materials for electrical installations.
 
+`01/2024 - 12/2025`
+__Full-Time Volunteer Missionary__, Oklahoma City, OK
+
+- Served diverse communities in 6 cities across Oklahoma through food pantry support, landscaping, and additional assistance for individuals' needs.
+- Collaborated with 14 companions in small groups of 2 or 3, which fostered unity and enhanced communication skills.
+
+`04/2020 - 07/2021`
+__Wendy's Crew Member__, Roswell, GA
+
+- Ensured customer satisfaction by providing prompt and attentive service.
+- Prepared food at all stations and maintained cleanliness throughout the restaurant.
 
 <!-- ### Footer
 
-Last updated: May 2013 -->
+Last updated: December 2026 -->

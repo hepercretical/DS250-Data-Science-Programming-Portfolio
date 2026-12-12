@@ -1,10 +1,8 @@
 ---
-title: "about me"
-subtitle: "my data science portfolio"
+title: "Unit 3"
+subtitle: "Relational Data and Grouping"
 # use quarto markdown to 
 ---
 
-# Title 1 Header
-## Title 2 Header
-
-[MarkDown Basics](https://quarto.org/docs/authoring/markdown-basics.html#links-images)
+# Unit 3
+Unit 3 explores the idea of combining related data together into a single dataset on data that is shared between the two sets. This allows for more in-depth analysis and wider ranges of data from databases to be stored while only accessing the relevant data to the question that needs answering.

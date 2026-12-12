@@ -4368,7 +4368,7 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
   <li><a href="#question" id="toc-question">QUESTION</a></li>
   </ul>
 </nav>
-<div id="27892efa" class="cell" data-execution_count="1">
+<div id="fa9352f5" class="cell" data-execution_count="1">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> polars <span class="im">as</span> pl</span>
@@ -4382,7 +4382,7 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 <span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>LetsPlot.setup_html(isolated_frame<span class="op">=</span><span class="va">True</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<div id="e6572736" class="cell" data-execution_count="2">
+<div id="d0cf1b33" class="cell" data-execution_count="2">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># import your data here using polars and the URL</span></span>
@@ -4396,7 +4396,7 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 </ol>
 <p>These three plots shows the difference in data between houses that were build after 1980 (indicated by a 0) and houses that were build before 1980 (indicated by a 1). It is very typical for a house that is build before 1980 to have only 1 story, with few outliers. It is also typical for a house build before 1980 to have fewerbathrooms, between 1 and 2 typically. And finally, homes build before 1980 tend to have a smaller average living space than those which were built after 1980.</p>
 <p>These three variables together can help to predict whether a house was build before or after 1980 with a bit more accuracy when all used together.</p>
-<div id="9024d855" class="cell" data-execution_count="3">
+<div id="6c4d186a" class="cell" data-execution_count="3">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> polars <span class="im">as</span> pl</span>
@@ -4460,7 +4460,7 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 //# sourceMappingURL=lets-plot.js.map</script>
    
    
-          <div id="tMt8YS"></div>
+          <div id="JX9VYm"></div>
    <script type="text/javascript" data-lets-plot-script="plot">
    
    (function() {
@@ -4485,7 +4485,7 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
        };
    }
    
-   const containerDiv = document.getElementById("tMt8YS");
+   const containerDiv = document.getElementById("JX9VYm");
    let fig = null;
    
    function renderPlot() {
@@ -4748,7 +4748,7 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 </ol>
 <p>I used a Random Forest classifer to predict if a house was built before or after 1980. Using the 3 variables identified in question 1 along with the variables for homes with a basement, quality category C and fi the home had an attached garage, I was able to reach an accuracy of 90%.</p>
 <p>To test the model, I split the data into 80% and predicted on the remaining 20% to test the model. Additionally, the modal had 200 trees, a max depth of 15, and a minimum size of 2 per leaf. The results are also expected to be repeatable to ensure that the model is working as expected.</p>
-<div id="a763c082" class="cell" data-execution_count="4">
+<div id="b93cee8c" class="cell" data-execution_count="4">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> polars <span class="im">as</span> pl</span>

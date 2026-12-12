@@ -1,10 +1,8 @@
 ---
-title: "about me"
-subtitle: "my data science portfolio"
+title: "Unit 4"
+subtitle: "Machine Learning Basics"
 # use quarto markdown to 
 ---
 
-# Title 1 Header
-## Title 2 Header
-
-[MarkDown Basics](https://quarto.org/docs/authoring/markdown-basics.html#links-images)
+# Unit 4
+Unit 4 introduces the ideas of using existing data in order to make predictions about new future data. This can be done by partitioning existing data into two groups. The first group is analyzed for patterns which patterns are tested on the 2nd group to test and see how accurate the model is.
