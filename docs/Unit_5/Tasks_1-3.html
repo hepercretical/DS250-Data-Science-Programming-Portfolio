@@ -4269,7 +4269,7 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 <span class="menu-text">Unit 5</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../stretch.qmd"> 
+    <a class="nav-link" href="../Stretch.html"> 
 <span class="menu-text">Stretch Challenges</span></a>
   </li>  
 </ul>
@@ -4357,7 +4357,7 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
   <li><a href="#conclusion" id="toc-conclusion">Conclusion</a></li>
   </ul>
 </nav>
-<div id="17456580" class="cell" data-execution_count="1">
+<div id="ad351c30" class="cell" data-execution_count="1">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> polars <span class="im">as</span> pl </span>
@@ -4374,7 +4374,7 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 <!-- The first 10 rows are not part of the datset we need.
 
 The columns headers are split across two rows. We need to clean and simplify the column headers-->
-<div id="09bfe9bb" class="cell" data-execution_count="2">
+<div id="4627ccbc" class="cell" data-execution_count="2">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Read in and tidy up the first row</span></span>
@@ -4410,7 +4410,7 @@ The columns headers are split across two rows. We need to clean and simplify the
 </details>
 </div>
 <!-- Combine series q and a into one series to be used as column names-->
-<div id="228f96ae" class="cell" data-execution_count="3">
+<div id="2e387a24" class="cell" data-execution_count="3">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> pl.Series(pl.read_csv(data_url, skip_rows <span class="op">=</span> <span class="dv">11</span>, n_rows<span class="op">=</span><span class="dv">1</span>, has_header<span class="op">=</span><span class="va">False</span>, encoding <span class="op">=</span> <span class="st">&#39;utf8-lossy&#39;</span>).row(<span class="dv">0</span>))</span>
@@ -4424,7 +4424,7 @@ The columns headers are split across two rows. We need to clean and simplify the
 <span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<div id="4d7c8e2e" class="cell" data-execution_count="4">
+<div id="d1faebd3" class="cell" data-execution_count="4">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Now combine the two series, each of which contains part of the desired column header</span></span>
@@ -4453,7 +4453,7 @@ The columns headers are split across two rows. We need to clean and simplify the
 <p><strong>1. Load the survey data.</strong> The setup to load the survey uses the code provided above to clean the data and create column names. The data can then be read and used properly for the remaineder of the tasks.</p>
 <p><strong>2. Reconstruct respondent names.</strong> A regex is used in order to look at the patterns of different email addresses and extract the different parts of the email address that are the most likely to be the first and last names of the respondents. The regex looks for common patterns in the email addresses throughout the data.</p>
 <p><strong>3. Count responses by email domain.</strong> Since the email_domain is extracted from the email address as part of the regex to reconstruct respondent names, those email domains can be counted up to see exactly how many of each domain was used in the survey by respondants.</p>
-<div id="6c6cea90" class="cell" data-execution_count="5">
+<div id="00dcfb5c" class="cell" data-execution_count="5">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> IPython.display <span class="im">import</span> display</span>
@@ -4628,7 +4628,7 @@ white-space: pre-wrap;
 <p>Education is ordered from 0 (less than high school) to 4 (graduate degree). Making it easier for machine learning to tell if educaiton is higher or lower.</p>
 <p>Character ratings range from 0 (very unfavorable) to 4 (very favorable), with neutral at 2. This like education, helps the machine learning to tell if the character rating is higher or lower.</p>
 <p>Data that doesn’t fit the specified ranges or rules is left missing.</p>
-<div id="9d024e20" class="cell" data-execution_count="6">
+<div id="d0c93142" class="cell" data-execution_count="6">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> IPython.display <span class="im">import</span> display</span>
@@ -4787,7 +4787,7 @@ white-space: pre-wrap;
 <p><strong>Core Task 3 — Star Wars for Dummies</strong></p>
 <p><strong>1. Prepare the predictors and target.</strong> Only 674 reported household income. The data is now read as 0 for income below $50,000 and 1 for income of $50,000 or more. The model excludes the 161 viewers with unknown income, as well as respondent identifiers, contact fields, and the income amount used to create the target. The preprocessing pipeline one-hot encodes every remaining text predictor. A missing text response gets its own category. Missing numeric values use training-set medians.</p>
 <p><strong>2. Train and evaluate the model.</strong> The random forest with a 70/30 split preserves similar income-group proportions in both sets. The model learns the encoding, imputation, and trees from the training responses. It correctly classified 134 of 203 responses, 66.0% accuracy.</p>
-<div id="da3a665b" class="cell" data-execution_count="7">
+<div id="99f351e2" class="cell" data-execution_count="7">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> IPython.display <span class="im">import</span> display</span>
@@ -4929,7 +4929,7 @@ Majority-class baseline accuracy: 64.0%</code></pre>
 <p><strong>Respondent contacts.</strong> The first table shows the first five inferred names and email addresses. The domain counts cover all 1,186 course-provided addresses. This suggests that the survey’s data can be effective in extracting information from the respondents.</p>
 <p><strong>Survey validation.</strong> The character chart uses the 834 respondents who rated at least one character. Each percentage uses the number of responses for that character, including “Unfamiliar.” The viewing chart uses the 835 respondents who checked at least one film. The local data give 673 of 835 viewers for <em>The Phantom Menace</em>, or 80.6% (81% rounded), compared with 80% in the supplied figure. The other five viewing percentages and all 56 rounded character percentages match the figures.</p>
 <p><strong>Household income predictions.</strong> The random forest reached 66.0% accuracy on 203 held-out responses, compared with 64.0% for the majority-class baseline. The sample shows the actual and predicted income groups, plus the model’s estimated probability of income at or above $50,000. Respondent IDs identify the sample rows and are excluded from the predictors. This shows that the data from the survey suggests a minor link to income as how respondants answered the questions can help a machine learning model predict if a respondant earns more or less than $50,000 per year with a 66% success rate which is better than a 50% rate if blind guessing was involved.</p>
-<div id="7bb0b84f" class="cell" data-execution_count="8">
+<div id="64b46660" class="cell" data-execution_count="8">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> IPython.display <span class="im">import</span> display</span>
@@ -5287,7 +5287,7 @@ white-space: pre-wrap;
 //# sourceMappingURL=lets-plot.js.map</script>
    
    
-          <div id="Dkuv7R"></div>
+          <div id="QiMsJL"></div>
    <script type="text/javascript" data-lets-plot-script="plot">
    
    (function() {
@@ -5312,7 +5312,7 @@ white-space: pre-wrap;
        };
    }
    
-   const containerDiv = document.getElementById("Dkuv7R");
+   const containerDiv = document.getElementById("QiMsJL");
    let fig = null;
    
    function renderPlot() {
@@ -5764,7 +5764,7 @@ white-space: pre-wrap;
 //# sourceMappingURL=lets-plot.js.map</script>
    
    
-          <div id="oO0Nca"></div>
+          <div id="bIqy0Z"></div>
    <script type="text/javascript" data-lets-plot-script="plot">
    
    (function() {
@@ -5789,7 +5789,7 @@ white-space: pre-wrap;
        };
    }
    
-   const containerDiv = document.getElementById("oO0Nca");
+   const containerDiv = document.getElementById("bIqy0Z");
    let fig = null;
    
    function renderPlot() {

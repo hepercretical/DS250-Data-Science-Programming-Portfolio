@@ -4269,7 +4269,7 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 <span class="menu-text">Unit 5</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../stretch.qmd"> 
+    <a class="nav-link active" href="../Stretch.html" aria-current="page"> 
 <span class="menu-text">Stretch Challenges</span></a>
   </li>  
 </ul>
@@ -4376,7 +4376,7 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
   <li><a href="#stretch-question-2" id="toc-stretch-question-2">Stretch Question 2</a></li>
   </ul>
 </nav>
-<div id="b91dc62d" class="cell" data-execution_count="1">
+<div id="0a3cadbc" class="cell" data-execution_count="1">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> polars <span class="im">as</span> pl</span>
@@ -4386,7 +4386,7 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>LetsPlot.setup_html(isolated_frame<span class="op">=</span><span class="va">True</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<div id="4ca6f866" class="cell" data-execution_count="2">
+<div id="d936db8b" class="cell" data-execution_count="2">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pl.read_json(<span class="st">&quot;flights_missing.json&quot;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -4396,7 +4396,7 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 <h2 class="anchored" data-anchor-id="stretch-question-1">Stretch Question 1</h2>
 <p><strong>Which delay is the worst delay? Keep working with the cleaned dataset you created in the previous task. Compare the proportion of flights delayed due to Carrier, to Security, and to Late Aircraft. Show this comparison in a Chart and a Table. Describe your results.</strong></p>
 <p>This chart shows the % of all flights that year that were delayed based on one of 3 categories. The highest year for Late Aircraft delays was 2014 with 8.26% of all flights. The highest year for Carrier delays was in also in 2014 with 4.74% of all flights. And finally the highest year for Security delays was in in 2006 with 0.06% of all flights.</p>
-<div id="017c1c89" class="cell" data-execution_count="3">
+<div id="3c263c57" class="cell" data-execution_count="3">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> polars <span class="im">as</span> pl</span>
@@ -4608,7 +4608,7 @@ white-space: pre-wrap;
 //# sourceMappingURL=lets-plot.js.map</script>
    
    
-          <div id="a5ZwHj"></div>
+          <div id="JlqUMZ"></div>
    <script type="text/javascript" data-lets-plot-script="plot">
    
    (function() {
@@ -4633,7 +4633,7 @@ white-space: pre-wrap;
        };
    }
    
-   const containerDiv = document.getElementById("a5ZwHj");
+   const containerDiv = document.getElementById("JlqUMZ");
    let fig = null;
    
    function renderPlot() {
@@ -4759,7 +4759,7 @@ white-space: pre-wrap;
 <h2 class="anchored" data-anchor-id="stretch-question-2">Stretch Question 2</h2>
 <p><strong>Create another chart that shows the proportion of delays for each reason (Carrier, Security, and Late Aircraft) across all 7 airports. Describe your results.</strong></p>
 <p>For each year, I divided the number of flights delayed by each cause by the total number of flights that year. At each airport, Late Aircraft was always the highest proportion of delays. The highest % of delays due to Late Aircraft at SAN which was 40.31%. The highest % of delays due to Carrier was also at SAN which was 32.62%. Security had the highest % of delays at SLC which was 0.42%</p>
-<div id="4bfa5076" class="cell" data-execution_count="4">
+<div id="bc03831b" class="cell" data-execution_count="4">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> polars <span class="im">as</span> pl</span>
@@ -4794,7 +4794,7 @@ white-space: pre-wrap;
 //# sourceMappingURL=lets-plot.js.map</script>
    
    
-          <div id="vadxIb"></div>
+          <div id="TiKPnR"></div>
    <script type="text/javascript" data-lets-plot-script="plot">
    
    (function() {
@@ -4819,7 +4819,7 @@ white-space: pre-wrap;
        };
    }
    
-   const containerDiv = document.getElementById("vadxIb");
+   const containerDiv = document.getElementById("TiKPnR");
    let fig = null;
    
    function renderPlot() {

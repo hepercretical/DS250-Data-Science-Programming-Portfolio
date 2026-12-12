@@ -4269,7 +4269,7 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 <span class="menu-text">Unit 5</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../stretch.qmd"> 
+    <a class="nav-link" href="../Stretch.html"> 
 <span class="menu-text">Stretch Challenges</span></a>
   </li>  
 </ul>
@@ -4370,7 +4370,7 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
   <li><a href="#question-3" id="toc-question-3">QUESTION 3</a></li>
   </ul>
 </nav>
-<div id="5dd1729d" class="cell" data-execution_count="1">
+<div id="e0c4fafc" class="cell" data-execution_count="1">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> polars <span class="im">as</span> pl</span>
@@ -4380,7 +4380,7 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>LetsPlot.setup_html(isolated_frame<span class="op">=</span><span class="va">True</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<div id="bd450e6c" class="cell" data-execution_count="2">
+<div id="ae68c86e" class="cell" data-execution_count="2">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pl.read_json(<span class="st">&quot;flights_missing.json&quot;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -4392,7 +4392,7 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 <li><strong>Convert values to missing</strong> Start with a fresh copy of the flights dataset by reading it in from the link provided above (as opposed to starting with the dataset you ended with in the last assignment). Identify data values that are problematic, non-sense or impossible and change them to be missing. In your report include one record example (one row) from your clean data, in the raw JSON format. Your example should display at least one missing value so that we can verify it was done correctly. (Note: JSON will convert NaN’s to null). Describe your process for finding values that needed to be changed, and how you changed them.</li>
 </ol>
 <p>I looked for empty strings, “n/a”, “1500+”, and negative numbers like -999. Those values got converted to null. The JSON example shows one record with missing values represented as null.</p>
-<div id="96ea2548" class="cell" data-execution_count="3">
+<div id="ee25018b" class="cell" data-execution_count="3">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Include and execute your code here</span></span>
@@ -4440,7 +4440,7 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 <ol start="2" type="1">
 <li><strong>Filling in missing data</strong> For all the “minutes_delayed” columns, fill in any missing values with the median of that column. For the “num_of” columns, fill in missing values with that column’s mean.</li>
 </ol>
-<div id="65010125" class="cell" data-execution_count="4">
+<div id="62901eb6" class="cell" data-execution_count="4">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Include and execute your code here</span></span>
@@ -4588,7 +4588,7 @@ white-space: pre-wrap;
 </ol>
 <p>The mean of carrier delays is 691.3 while the mean of NAS delay minutes is 69,682.7.</p>
 <p>Each of the two histograms have a left lean with two pints that stand out from among all the others. In the numnber of carrier delays histogram, the outstanding point is around the mean while the NAS delay minutes histogram has an outstanding portion around 22 thousand minutes mark which is quite a bit liwer than the mean of 69 thousand minutes.</p>
-<div id="4cc36b1f" class="cell" data-execution_count="5">
+<div id="7b53fe44" class="cell" data-execution_count="5">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Include and execute your code here</span></span>
@@ -4653,7 +4653,7 @@ Mean NAS delay minutes: 69,682.7</code></pre>
 //# sourceMappingURL=lets-plot.js.map</script>
    
    
-          <div id="LUxxP2"></div>
+          <div id="VbEdr3"></div>
    <script type="text/javascript" data-lets-plot-script="plot">
    
    (function() {
@@ -4678,7 +4678,7 @@ Mean NAS delay minutes: 69,682.7</code></pre>
        };
    }
    
-   const containerDiv = document.getElementById("LUxxP2");
+   const containerDiv = document.getElementById("VbEdr3");
    let fig = null;
    
    function renderPlot() {

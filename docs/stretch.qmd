@@ -1,8 +1,0 @@
----
-title: "Stretch Challenges"
-subtitle: "Stretch Challenges for Units 1-4"
-# use quarto markdown to 
----
-
-# Stretch Challenges
-These are the various stretch challenges offered in Units 1-4. Unit 5's Stretch Challenge was included in addition to the base task for that unit.

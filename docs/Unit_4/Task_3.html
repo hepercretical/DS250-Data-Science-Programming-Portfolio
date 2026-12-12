@@ -4269,7 +4269,7 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 <span class="menu-text">Unit 5</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../stretch.qmd"> 
+    <a class="nav-link" href="../Stretch.html"> 
 <span class="menu-text">Stretch Challenges</span></a>
   </li>  
 </ul>
@@ -4369,7 +4369,7 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
   <li><a href="#question-2" id="toc-question-2">QUESTION 2</a></li>
   </ul>
 </nav>
-<div id="606ac4e8" class="cell" data-execution_count="1">
+<div id="7ff72edc" class="cell" data-execution_count="1">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> polars <span class="im">as</span> pl</span>
@@ -4382,7 +4382,7 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 <span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>LetsPlot.setup_html(isolated_frame<span class="op">=</span><span class="va">True</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<div id="f34173e3" class="cell" data-execution_count="2">
+<div id="c13031d4" class="cell" data-execution_count="2">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># import your data here using polars and the URL</span></span>
@@ -4398,7 +4398,7 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 <p>The RandomForestClassifier was the highest performer with an accuracy over 90%.</p>
 <p>The GaussianNB model was the 2nd best having an accuracy of around 77%</p>
 <p>The SVC model ended up being the worst of the three with an accuracy of around 72%</p>
-<div id="d1a0aba4" class="cell" data-execution_count="3">
+<div id="96749da8" class="cell" data-execution_count="3">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a> <span class="co"># Include and execute your code here</span></span>
@@ -4479,13 +4479,13 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 Test homes: 6874
 
 | --- RandomForestClassifier --- |
-Accuracy: 90.68%
+Accuracy: 90.27%
 
 | --- GaussianNB --- |
-Accuracy: 78.32%
+Accuracy: 78.16%
 
 | --- SVC --- |
-Accuracy: 73.16%</code></pre>
+Accuracy: 72.81%</code></pre>
 </div>
 </div>
 </section>
@@ -4495,7 +4495,7 @@ Accuracy: 73.16%</code></pre>
 <li>For each model (your original one, and the 2 new ones for this task), display the classification report and the permutation importances for the most important features. Discuss which model you would recommend to the Client and why.</li>
 </ol>
 <p>I would reccomend the RandomForestClassifier since it is relatively fast and quite accurate especially when it is compared to the other two models. For example, for this question, I needed to import a pipeline and scaler for the SVC since it takes so much longer especially when itterating multiple times to graph the permutations. (This pipeline and scaler also unintentionally made the SVC model more accurate than it was previously but still not better than the RandomForestClassifier)</p>
-<div id="ec3b3638" class="cell" data-execution_count="4">
+<div id="5d78edaf" class="cell" data-execution_count="4">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a> <span class="co"># Include and execute your code here</span></span>
@@ -4703,19 +4703,19 @@ Accuracy: 73.16%</code></pre>
 <pre><code>| --- RandomForestClassifier --- |
               precision    recall  f1-score   support
 
-           0       0.87      0.90      0.88      2610
-           1       0.94      0.92      0.93      4264
+           0       0.87      0.87      0.87      2605
+           1       0.92      0.92      0.92      4269
 
-    accuracy                           0.91      6874
-   macro avg       0.90      0.91      0.90      6874
-weighted avg       0.91      0.91      0.91      6874
+    accuracy                           0.90      6874
+   macro avg       0.89      0.90      0.89      6874
+weighted avg       0.90      0.90      0.90      6874
 
 
 | --- GaussianNB --- |
               precision    recall  f1-score   support
 
-           0       0.73      0.67      0.70      2610
-           1       0.81      0.85      0.83      4264
+           0       0.73      0.67      0.70      2605
+           1       0.81      0.85      0.83      4269
 
     accuracy                           0.78      6874
    macro avg       0.77      0.76      0.76      6874
@@ -4725,8 +4725,8 @@ weighted avg       0.78      0.78      0.78      6874
 | --- SVC --- |
               precision    recall  f1-score   support
 
-           0       0.82      0.79      0.80      2610
-           1       0.87      0.89      0.88      4264
+           0       0.82      0.79      0.80      2605
+           1       0.87      0.90      0.88      4269
 
     accuracy                           0.85      6874
    macro avg       0.85      0.84      0.84      6874
@@ -4743,7 +4743,7 @@ weighted avg       0.85      0.85      0.85      6874
 //# sourceMappingURL=lets-plot.js.map</script>
    
    
-          <div id="KsqW2R"></div>
+          <div id="GTnGRB"></div>
    <script type="text/javascript" data-lets-plot-script="plot">
    
    (function() {
@@ -4768,7 +4768,7 @@ weighted avg       0.85      0.85      0.85      6874
        };
    }
    
-   const containerDiv = document.getElementById("KsqW2R");
+   const containerDiv = document.getElementById("GTnGRB");
    let fig = null;
    
    function renderPlot() {
@@ -4783,7 +4783,7 @@ weighted avg       0.85      0.85      0.85      6874
 "figures":[{
 "data":{
 "feature":["stories","basement","gartype_Att","numbaths","livearea","quality_C"],
-"importance_pp":[15.501891184172239,14.179517020657547,12.394530113471047,11.921734070410244,10.07564736688973,8.226651149258075]
+"importance_pp":[15.980506255455337,14.260983415769566,11.780622636019782,11.270002909514107,9.437009019493741,8.552516729706136]
 },
 "mapping":{
 "x":"feature",
@@ -4836,8 +4836,8 @@ weighted avg       0.85      0.85      0.85      6874
 "spec_id":"1"
 },{
 "data":{
-"feature":["stories","gartype_Att","numbaths","livearea","quality_C","basement"],
-"importance_pp":[6.057608379400635,4.681408204829792,2.8687809135874263,1.2787314518475357,1.2016293279022339,-0.05528076811172844]
+"feature":["stories","gartype_Att","numbaths","quality_C","livearea","basement"],
+"importance_pp":[6.1725341867907995,4.313354669770142,2.8629618853651397,1.715158568519053,1.457666569682855,0.19493744544660574]
 },
 "mapping":{
 "x":"feature",
@@ -4891,7 +4891,7 @@ weighted avg       0.85      0.85      0.85      6874
 },{
 "data":{
 "feature":["stories","gartype_Att","quality_C","basement","numbaths","livearea"],
-"importance_pp":[14.751236543497232,10.112016293279016,9.48792551643875,4.8254291533313864,1.720977596741342,0.5062554553389542]
+"importance_pp":[15.08001163805644,10.093104451556584,10.01891184172243,5.381146348559787,2.654931626418384,0.6546406750072686]
 },
 "mapping":{
 "x":"feature",

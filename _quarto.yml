@@ -35,7 +35,7 @@ website:
       - text: "Unit 5"
         file: Unit_5.qmd
       - text: "Stretch Challenges"
-        file: stretch.qmd
+        file: Stretch.qmd
   
   # learn more about navication here https://quarto.org/docs/websites/website-navigation.html
   # comment out any of the sections below to turn off the sidebar
