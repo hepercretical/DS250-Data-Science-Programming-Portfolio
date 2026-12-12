@@ -4370,7 +4370,7 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
   <li><a href="#question-3" id="toc-question-3">QUESTION 3</a></li>
   </ul>
 </nav>
-<div id="0a2d1c2d" class="cell" data-execution_count="1">
+<div id="9c2354aa" class="cell" data-execution_count="1">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> polars <span class="im">as</span> pl</span>
@@ -4383,7 +4383,7 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 <span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>LetsPlot.setup_html(isolated_frame<span class="op">=</span><span class="va">True</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<div id="083b719c" class="cell" data-execution_count="2">
+<div id="7f340bed" class="cell" data-execution_count="2">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># import your data here using polars and the URL</span></span>
@@ -4399,7 +4399,7 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 <p>Accuracy: 90.03% Accuracy is how many correct predictions are made divided by total number of predictions. It is the exact % of predictions that the model got right. This shows generally how well the model is at predicting if a home was build before or after 1980.</p>
 <p>Precision: 91.89% Precision is how many homes that were correctly predicted to be before 1980 divided by the total number of homes that actually predicted to be built before 1980. This shows what % of the homes that the model predicted to be before 1980 were actually correct.</p>
 <p>Recall: 92.18% Recall is the number of homes correctly predicted to be built before 1980 divided by all of the actual homes that were build before 1980. This is important because of the importance of not missing homes that may contain asbestos. It shows that the model only correctly identified 92.18% of homes that may be a risk.</p>
-<div id="c3e82418" class="cell" data-execution_count="3">
+<div id="1fcb87c6" class="cell" data-execution_count="3">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> polars <span class="im">as</span> pl</span>
@@ -4458,7 +4458,7 @@ Recall: 92.18%</code></pre>
 <p>Stories was the most important with a decrease of around 15% Bathrooms was second with 11.9% Basements was third with 11.2% Garage was 4th with 11.1% Quality C was 5th with 9% Living Area was last with only around 7%</p>
 <p>While all of the values were important, especially to reach 90% accuracy, I was suprised that living area was actually one of the least important predictors since it was one of the original 3 that I chose for my predictors in Task 1 and I had assumed that houses increasing in size was more of an indicator.</p>
 <p>The values that I chose are justified because each affects the results by over 5% with most haveing more than 10% decrease in accuracy when shuffled.</p>
-<div id="1a112f5d" class="cell" data-execution_count="4">
+<div id="e9420db2" class="cell" data-execution_count="4">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> polars <span class="im">as</span> pl</span>
@@ -4533,7 +4533,7 @@ Recall: 92.18%</code></pre>
 //# sourceMappingURL=lets-plot.js.map</script>
    
    
-          <div id="qZTJSP"></div>
+          <div id="JDcDEg"></div>
    <script type="text/javascript" data-lets-plot-script="plot">
    
    (function() {
@@ -4558,7 +4558,7 @@ Recall: 92.18%</code></pre>
        };
    }
    
-   const containerDiv = document.getElementById("qZTJSP");
+   const containerDiv = document.getElementById("JDcDEg");
    let fig = null;
    
    function renderPlot() {
@@ -4673,7 +4673,7 @@ Recall: 92.18%</code></pre>
 <p>Plot 1: Stories Homes built before 1980 typically only have 1 story with a few outliers. Meanwhile, 50% of homes build after 1980 have 1 or 2 stories with some even reaching 3 without being an outlier. This difference helps explain why stories was the most important predictor, since almost any home with more than 1 story is much less likely to have been built before 1980.</p>
 <p>Plot 2: Bathrooms Simmilarly to stories, homes build before 1980 had a median of 2 bathrooms with 50% of homes having 1 or 2 bathrooms. On the other hand, homes build after 1980 have a median of 3 bathrooms with 50% of homes having between 2 to 4 bathrooms. This difference helps even more to determine if a home was built before or after 1980 since if a home has 3 or more bathrooms, it is much more likely to have been built after 1980.</p>
 <p>Plot 3: Basement area Basement area is one that seems to have the least obvious relationship. Homes build before 1980 have a median basement size of 411 square feet with 50% of homes having between 0 to 922 square feet of basement. On the other hand, homes built after 19080 have a median basement size of 375 square feet, which is slightly less than the older homes. 50% of newer homes range from a basement of 0 to 1063 square feet. While it might be tempting to think that since the median of basement area is slightly higher for older homes, if a home has a basement, it is likely to be larger in a newer home since the 50% covers a much higher range as well as there being many high outliers for the newer homes with large basements. This means that if a house tends to have a larger basement, especially in relation to the other 2 features, it is much more likely to be a newer home.</p>
-<div id="cc824d8d" class="cell" data-execution_count="5">
+<div id="7a6293ec" class="cell" data-execution_count="5">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> polars <span class="im">as</span> pl</span>
@@ -4752,7 +4752,7 @@ Recall: 92.18%</code></pre>
 //# sourceMappingURL=lets-plot.js.map</script>
    
    
-          <div id="FMkzd4"></div>
+          <div id="GqRPg7"></div>
    <script type="text/javascript" data-lets-plot-script="plot">
    
    (function() {
@@ -4777,7 +4777,7 @@ Recall: 92.18%</code></pre>
        };
    }
    
-   const containerDiv = document.getElementById("FMkzd4");
+   const containerDiv = document.getElementById("GqRPg7");
    let fig = null;
    
    function renderPlot() {
@@ -4909,7 +4909,7 @@ Recall: 92.18%</code></pre>
 //# sourceMappingURL=lets-plot.js.map</script>
    
    
-          <div id="ulFdcz"></div>
+          <div id="9705e1"></div>
    <script type="text/javascript" data-lets-plot-script="plot">
    
    (function() {
@@ -4934,7 +4934,7 @@ Recall: 92.18%</code></pre>
        };
    }
    
-   const containerDiv = document.getElementById("ulFdcz");
+   const containerDiv = document.getElementById("9705e1");
    let fig = null;
    
    function renderPlot() {
@@ -5066,7 +5066,7 @@ Recall: 92.18%</code></pre>
 //# sourceMappingURL=lets-plot.js.map</script>
    
    
-          <div id="YPBVaF"></div>
+          <div id="dYFQ3V"></div>
    <script type="text/javascript" data-lets-plot-script="plot">
    
    (function() {
@@ -5091,7 +5091,7 @@ Recall: 92.18%</code></pre>
        };
    }
    
-   const containerDiv = document.getElementById("YPBVaF");
+   const containerDiv = document.getElementById("dYFQ3V");
    let fig = null;
    
    function renderPlot() {

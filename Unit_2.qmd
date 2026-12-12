@@ -1,6 +1,6 @@
 ---
 title: "Unit 2"
-subtitle: "JSON and Data Wrongling"
+subtitle: "JSON and Data Wrangling"
 # use quarto markdown to 
 ---
 

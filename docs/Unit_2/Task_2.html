@@ -4370,7 +4370,7 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
   <li><a href="#question-3" id="toc-question-3">QUESTION 3</a></li>
   </ul>
 </nav>
-<div id="e33bf997" class="cell" data-execution_count="1">
+<div id="fc264bd1" class="cell" data-execution_count="1">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> polars <span class="im">as</span> pl</span>
@@ -4382,7 +4382,7 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>LetsPlot.setup_html(isolated_frame<span class="op">=</span><span class="va">True</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<div id="fb5a9694" class="cell" data-execution_count="2">
+<div id="228a8a54" class="cell" data-execution_count="2">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Learn morea about Code Cells: https://quarto.org/docs/reference/cells/cells-jupyter.html</span></span>
@@ -4397,7 +4397,7 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 <h2 class="anchored" data-anchor-id="question-1">QUESTION 1</h2>
 <p><strong>Calculate the sample size (i.e. number of rows in the dataset) for each airport in each year</strong>. What do you notice?</p>
 <p>When you group the airport data by the airport’s name or the airport’s code, some of the airports do not have any string so there can be some data missing.</p>
-<div id="53df46ed" class="cell" data-execution_count="3">
+<div id="e605fca2" class="cell" data-execution_count="3">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Include and execute your code here</span></span>
@@ -4440,29 +4440,29 @@ white-space: pre-wrap;
 </thead>
 <tbody>
 <tr class="odd">
-<td>&quot;IAD&quot;</td>
-<td>2011</td>
-<td>12</td>
-</tr>
-<tr class="even">
-<td>&quot;ATL&quot;</td>
-<td>2013</td>
-<td>9</td>
-</tr>
-<tr class="odd">
-<td>&quot;SAN&quot;</td>
+<td>&quot;DEN&quot;</td>
 <td>2008</td>
 <td>12</td>
 </tr>
 <tr class="even">
-<td>&quot;ATL&quot;</td>
-<td>2007</td>
-<td>10</td>
-</tr>
-<tr class="odd">
-<td>&quot;ATL&quot;</td>
+<td>&quot;SAN&quot;</td>
 <td>2012</td>
-<td>10</td>
+<td>12</td>
+</tr>
+<tr class="odd">
+<td>&quot;ORD&quot;</td>
+<td>2011</td>
+<td>12</td>
+</tr>
+<tr class="even">
+<td>&quot;IAD&quot;</td>
+<td>2013</td>
+<td>12</td>
+</tr>
+<tr class="odd">
+<td>&quot;DEN&quot;</td>
+<td>2014</td>
+<td>12</td>
 </tr>
 <tr class="even">
 <td>…</td>
@@ -4470,28 +4470,28 @@ white-space: pre-wrap;
 <td>…</td>
 </tr>
 <tr class="odd">
-<td>&quot;SLC&quot;</td>
-<td>2007</td>
-<td>12</td>
-</tr>
-<tr class="even">
-<td>&quot;SFO&quot;</td>
-<td>2006</td>
-<td>12</td>
-</tr>
-<tr class="odd">
-<td>&quot;SLC&quot;</td>
-<td>2006</td>
-<td>12</td>
-</tr>
-<tr class="even">
 <td>&quot;SLC&quot;</td>
 <td>2011</td>
 <td>12</td>
 </tr>
+<tr class="even">
+<td>&quot;SFO&quot;</td>
+<td>2007</td>
+<td>12</td>
+</tr>
 <tr class="odd">
-<td>&quot;IAD&quot;</td>
-<td>2012</td>
+<td>&quot;SFO&quot;</td>
+<td>2009</td>
+<td>12</td>
+</tr>
+<tr class="even">
+<td>&quot;ORD&quot;</td>
+<td>2015</td>
+<td>12</td>
+</tr>
+<tr class="odd">
+<td>&quot;SAN&quot;</td>
+<td>2009</td>
 <td>12</td>
 </tr>
 </tbody>
@@ -4505,7 +4505,7 @@ white-space: pre-wrap;
 <p><strong>Which airport has the worst delays?</strong> Describe the metric you chose, and why you chose it to determine the “worst” airport. Your answer should include a summary table that lists (for each airport) the total number of flights, total number of delayed flights, proportion of delayed flights, and average delay time in hours.</p>
 <p>According to the data after it has been grouped and aggregated, the airport with the highest percentage of delayed flights is SFO, or the San Francisco International Airport. At the same time, the airport with the highest average delay time in hours is ORD, or the Chicago O’Hare International Airport which means that if you do have a delay, the average delay time of 1.1 hours.</p>
 <p>Overall, the San Francisco International Airport is the worst since it has the highest percentage of delayed flights by far and has the second longest average delay times of 1.03 hours.</p>
-<div id="be7dc285" class="cell" data-execution_count="4">
+<div id="80d638fe" class="cell" data-execution_count="4">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Include and execute your code here</span></span>
@@ -4625,7 +4625,7 @@ white-space: pre-wrap;
 <h2 class="anchored" data-anchor-id="question-3">QUESTION 3</h2>
 <p><strong>Create a barplot showing the proportion of all flights that are delayed at each airport. Describe what you learn from this graph.</strong></p>
 <p>The overall delay rate was highest at SFO (26.1%), followed by ORD (23.1%). SLC had the lowest rate at 14.6% with ATL, IAD, SAN, and DEN having simmilar rates between 19-20%.</p>
-<div id="1cd46183" class="cell" data-execution_count="5">
+<div id="43222ba0" class="cell" data-execution_count="5">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Include and execute your code here</span></span>
@@ -4676,7 +4676,7 @@ white-space: pre-wrap;
 //# sourceMappingURL=lets-plot.js.map</script>
    
    
-          <div id="NvEvNu"></div>
+          <div id="WrNS2N"></div>
    <script type="text/javascript" data-lets-plot-script="plot">
    
    (function() {
@@ -4701,7 +4701,7 @@ white-space: pre-wrap;
        };
    }
    
-   const containerDiv = document.getElementById("NvEvNu");
+   const containerDiv = document.getElementById("WrNS2N");
    let fig = null;
    
    function renderPlot() {

@@ -1,6 +1,6 @@
 ---
 title: "Unit 1"
-subtitle: "Data Basics and PLotting"
+subtitle: "Data Basics and Plotting"
 # use quarto markdown to 
 ---
 
