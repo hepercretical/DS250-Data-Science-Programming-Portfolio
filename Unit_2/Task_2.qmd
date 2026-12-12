@@ -1,0 +1,158 @@
+---
+title: "Client Report - Flights: Column Aggregation"
+subtitle: "Unit 2 Task 2"
+author: "Talmage Trebilcock"
+format:
+  html:
+    self-contained: true
+    page-layout: full
+    title-block-banner: true
+    toc: true
+    toc-depth: 3
+    toc-location: body
+    number-sections: false
+    html-math-method: katex
+    code-fold: true
+    code-summary: "Show the code"
+    code-overflow: wrap
+    code-copy: hover
+    code-tools:
+        source: false
+        toggle: true
+        caption: See code
+execute: 
+  warning: false
+    
+---
+
+```{python}
+import polars as pl
+import requests #new for reading in JSON
+import io       #new for reading in JSON
+import numpy as np
+from lets_plot import *
+
+LetsPlot.setup_html(isolated_frame=True)
+```
+
+
+```{python}
+# Learn morea about Code Cells: https://quarto.org/docs/reference/cells/cells-jupyter.html
+
+# Include and execute your code here
+url = "https://raw.githubusercontent.com/byuidatascience/data4missing/master/data-raw/flights_missing/flights_missing.json"
+response = requests.get(url)
+df = pl.read_json(io.BytesIO(response.content))
+```
+
+
+## QUESTION 1
+
+__Calculate the sample size (i.e. number of rows in the dataset) for each airport in each year__. What do you notice?
+
+When you group the airport data by the airport's name or the airport's code, some of the airports do not have any string so there can be some data missing.
+
+```{python}
+# Include and execute your code here
+import polars as pl
+import requests
+import io
+import numpy as np
+
+df = pl.read_json("flights.json")
+
+df = (
+  df
+  .group_by(["airport_code", "year"])
+  .agg(pl.col("airport_code").count().alias("sample_size"))
+)
+
+df
+```
+
+## QUESTION 2
+
+__Which airport has the worst delays?__ Describe the metric you chose, and why you chose it to determine the “worst” airport. Your answer should include a summary table that lists (for each airport) the total number of flights, total number of delayed flights, proportion of delayed flights, and average delay time in hours. 
+
+According to the data after it has been grouped and aggregated, the airport with the highest percentage of delayed flights is SFO, or the San Francisco International Airport. At the same time, the airport with the highest average delay time in hours is ORD, or the Chicago O'Hare International Airport which means that if you do have a delay, the average delay time of 1.1 hours.
+
+Overall, the San Francisco International Airport is the worst since it has the highest percentage of delayed flights by far and has the second longest average delay times of 1.03 hours.
+
+```{python}
+# Include and execute your code here
+import polars as pl
+import requests 
+import io       
+import numpy as np
+
+df = pl.read_json("flights.json")
+
+# Cleans out messy strings from the data.
+df = (df
+  .with_columns(pl.col("num_of_flights_total").cast(pl.Int64, strict=False))
+  .with_columns(pl.col("num_of_delays_total").cast(pl.Int64, strict=False))
+  .with_columns(pl.col("minutes_delayed_total").cast(pl.Int64, strict=False))
+)
+
+df = (
+  df
+  .group_by("airport_code")
+  .agg(
+    pl.col("num_of_flights_total").sum().alias("total_flights"),
+    pl.col("num_of_delays_total").sum().alias("total_delayed_flights"),
+    (pl.col("minutes_delayed_total").sum() / 60).alias("total_delay_time_hours")
+  )
+  .with_columns(((pl.col("total_delayed_flights") / pl.col("total_flights")) * 100).alias("percent_delayed"))
+  .with_columns((pl.col("total_delay_time_hours") / pl.col("total_delayed_flights")).alias("avg_delay_time_hours"))
+  .select("airport_code", "total_flights", "total_delayed_flights", "percent_delayed", "avg_delay_time_hours")
+  .sort("percent_delayed", descending=True)
+)
+
+df
+```
+
+## QUESTION 3
+
+__Create a barplot showing the proportion of all flights that are delayed at each airport. Describe what you learn from this graph.__  
+
+The overall delay rate was highest at SFO (26.1%), followed by ORD (23.1%). SLC had the lowest rate at 14.6% with ATL, IAD, SAN, and DEN having simmilar rates between 19-20%.
+
+```{python}
+# Include and execute your code here
+import polars as pl
+import requests
+import io
+import numpy as np
+from lets_plot import *
+
+LetsPlot.setup_html(isolated_frame=True)
+
+df = pl.read_json("flights.json")
+
+# Cleans out messy strings from the data.
+df = (df
+  .with_columns(pl.col("num_of_flights_total").cast(pl.Int64, strict=False))
+  .with_columns(pl.col("num_of_delays_total").cast(pl.Int64, strict=False))
+)
+
+airport_delays = (
+  df.group_by("airport_code")
+  .agg(
+    pl.col("num_of_delays_total").sum().alias("total_delayed"),
+    pl.col("num_of_flights_total").sum().alias("total_flights"),
+  )
+  .with_columns((pl.col("total_delayed") / pl.col("total_flights")).alias("proportion_delayed"))
+  .sort("proportion_delayed", descending=True)
+)
+
+(
+  ggplot(airport_delays, aes(x="airport_code", y="proportion_delayed")) +
+  geom_bar(stat="identity", fill="#2b6f91") +
+  scale_x_discrete(limits=airport_delays["airport_code"].to_list()) +
+  scale_y_continuous(format=".0%") +
+  labs(title="Overall Flight Delay Rate by Airport",
+       x="Airport",
+       y="Share of flights delayed") +
+  theme_minimal()
+)
+```

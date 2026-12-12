@@ -1,0 +1,248 @@
+---
+title: "Client Report - Regression ML"
+subtitle: "Unit 4 Stretch"
+author: "Talmage Trebilcock"
+format:
+  html:
+    self-contained: true
+    page-layout: full
+    title-block-banner: true
+    toc: true
+    toc-depth: 3
+    toc-location: body
+    number-sections: false
+    html-math-method: katex
+    code-fold: true
+    code-summary: "Show the code"
+    code-overflow: wrap
+    code-copy: hover
+    code-tools:
+        source: false
+        toggle: true
+        caption: See code
+execute: 
+  warning: false
+
+---                                                 
+
+```{python}
+import polars as pl
+import numpy as np
+from lets_plot import *
+from sklearn.model_selection import train_test_split
+from sklearn import metrics
+# add the additional libraries you need to import for ML here
+
+LetsPlot.setup_html(isolated_frame=True)
+```
+
+```{python}
+# import your data here using polars and the URL
+dwellings_neighborhoods_ml = pl.read_csv("dwellings_neighborhoods_ml.csv")
+dwellings_ml = pl.read_csv("dwellings_ml.csv")
+```
+
+## QUESTION 1
+
+1. __Join the `dwellings_neighborhoods_ml.csv` data to the `dwelling_ml.csv` on the `parcel` column to create a new dataset. Duplicate the code for the model you recommended in the previous task above (Task 3 Question 2) and update it to use this data.__ Explain the difference and if this changes the model you recommend to the Client.
+
+I compared the random forest classifier using the original six predictors with the same classifier using those six predictors plus 273 neighborhood predictors.
+
+I removed identical neighborhood records before the left join on parcel. The join kept all 22,913 dwelling records. I split the data by parcel and used the same split for both models so each parcel stayed in either training or testing.
+
+Adding neighborhood information increased test accuracy from 89.47% to 95.28%. For homes built before 1980, precision increased from 92.9% to 96.2%, and recall increased from 90.0% to 96.3%.
+
+I still recommend the random forest classifier for predicting whether a home was built before 1980. I would use the version with neighborhood predictors because it scored higher on all three measures on the same test records.
+
+```{python}
+# Include and execute your code here
+import polars as pl
+import numpy as np
+from lets_plot import *
+from sklearn.model_selection import train_test_split
+from sklearn import metrics
+
+# add the additional libraries you need to import for ML here
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.model_selection import GroupShuffleSplit
+from sklearn.metrics import classification_report
+from sklearn.inspection import permutation_importance
+
+LetsPlot.setup_html(isolated_frame=True)
+
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.model_selection import GroupShuffleSplit
+from sklearn.metrics import classification_report
+from sklearn.inspection import permutation_importance
+
+dwellings_neighborhoods_ml = pl.read_csv("dwellings_neighborhoods_ml.csv")
+dwellings_ml = pl.read_csv("dwellings_ml.csv")
+
+# Each parcel has one unique neighborhood record, even if it appears repeatedly.
+neighborhoods = dwellings_neighborhoods_ml.unique()
+assert neighborhoods["parcel"].n_unique() == neighborhoods.height
+homes = dwellings_ml.join(
+    neighborhoods, on="parcel", how="left", validate="m:1", maintain_order="left"
+)
+neighborhood_predictors = [c for c in neighborhoods.columns if c.startswith("nbhd_")]
+assert homes.height == dwellings_ml.height
+assert homes.select(neighborhood_predictors).null_count().to_numpy().sum() == 0
+
+original_predictors = ["stories", "numbaths", "livearea", "basement", "quality_C", "gartype_Att"]
+predictors = original_predictors + neighborhood_predictors
+targets = homes["before1980"].to_numpy()
+
+split = GroupShuffleSplit(n_splits=1, test_size=0.30, random_state=42)
+train_rows, test_rows = next(split.split(
+    homes, targets, groups=homes["parcel"].to_numpy()
+))
+train_targets, test_targets = targets[train_rows], targets[test_rows]
+
+print(f"Joined rows: {homes.height:,}; neighborhood predictors: {len(neighborhood_predictors)}")
+print(f"Training records: {len(train_rows):,}; test records: {len(test_rows):,}")
+print("Target: 0 = built in 1980 or later; 1 = built before 1980")
+
+# Refit the previous model on the same split used for the expanded model.
+comparison_rows = []
+for name, columns in [
+    ("Original six predictors", original_predictors),
+    ("Original + neighborhoods", predictors)
+]:
+    features = homes.select(columns).to_numpy()
+    classifier = RandomForestClassifier(random_state=42)
+    classifier.fit(features[train_rows], train_targets)
+    predicted = classifier.predict(features[test_rows])
+    comparison_rows.append({
+        "Model": name,
+        "Accuracy (%)": 100 * metrics.accuracy_score(test_targets, predicted),
+        "Precision": metrics.precision_score(test_targets, predicted, zero_division=0),
+        "Recall": metrics.recall_score(test_targets, predicted, zero_division=0),
+        "F1": metrics.f1_score(test_targets, predicted, zero_division=0)
+    })
+    print(f"\n{name}")
+    print(classification_report(
+        test_targets, predicted,
+        labels=[0, 1], target_names=["1980 or later", "Before 1980"],
+        digits=3, zero_division=0
+    ))
+
+comparison = pl.DataFrame(comparison_rows)
+print(comparison.with_columns(pl.col(pl.Float64).round(3)))
+
+# The final loop iteration is the forest trained with neighborhood predictors.
+RFC_classifier = classifier
+train_data, test_data = features[train_rows], features[test_rows]
+
+# Estimate test-set permutation importance using a reproducible sample for speed.
+importance_rows = np.random.default_rng(42).choice(len(test_rows), size=1000, replace=False)
+RFC_permutation_results = permutation_importance(
+    RFC_classifier, test_data[importance_rows], test_targets[importance_rows],
+    scoring="accuracy", n_repeats=5, random_state=42
+)
+RFC_importance_df = pl.DataFrame({
+    "feature": predictors,
+    "importance_pp": RFC_permutation_results.importances_mean * 100
+}).sort("importance_pp", descending=True).head(10)
+
+RFC_importance_graph = (
+    ggplot(RFC_importance_df.to_dict(as_series=False), aes(x="feature", y="importance_pp"))
+    + geom_bar(stat="identity", fill="#2878A0")
+    + coord_flip()
+    + labs(
+        title="Random forest with neighborhoods: top 10 permutation importances",
+        subtitle="Mean across 5 shuffles of 1,000 held-out records",
+        x="Predictor", y="Decrease in accuracy (percentage points)"
+    )
+)
+RFC_importance_graph
+```
+
+## QUESTION 2
+
+1. __Can you build a model that predicts the year a house was built?__ Note this is a regression ML model, not a clasifier. Report appropriate evaluation metrics you used to determine if the model is good.
+
+I used AI to help me build a model that predicts the year a home was built. The chart compares predicted and actual construction years on held-out records. Points closer to the dashed line have smaller prediction errors.
+
+The random forest's MAE was 9.135 years, so its predictions missed the actual construction year by about nine years on average.
+
+The RMSE was 17.612 years. RMSE gives larger errors more weight, and the gap between the MAE and RMSE shows that some predictions missed by considerably more than nine years. 
+
+The model's $R^2$ of 0.775 means it accounted for 77.5% of the variation in construction years on the test set. The training-mean baseline had an MAE of 31.512 years, an RMSE of 37.100 years, and an $R^2$ near zero. That improvement makes the model useful for estimating a home's general construction period. The remaining errors mainly means that the model is simply less useful for predicting exact years.
+
+```{python}
+ # Include and execute your code here
+import polars as pl
+import numpy as np
+from lets_plot import *
+from sklearn.model_selection import train_test_split
+from sklearn import metrics
+
+# add the additional libraries you need to import for ML here
+from sklearn.ensemble import RandomForestRegressor
+from sklearn.dummy import DummyRegressor
+from sklearn.model_selection import GroupShuffleSplit
+
+LetsPlot.setup_html(isolated_frame=True)
+
+dwellings_neighborhoods_ml = pl.read_csv("dwellings_neighborhoods_ml.csv")
+dwellings_ml = pl.read_csv("dwellings_ml.csv")
+
+# Recreate the joined data so this analysis has its own clearly defined inputs.
+regression_neighborhoods = dwellings_neighborhoods_ml.unique()
+regression_homes = dwellings_ml.join(
+    regression_neighborhoods, on="parcel", how="left",
+    validate="m:1", maintain_order="left"
+)
+regression_predictors = [
+    "stories", "numbaths", "livearea", "basement", "quality_C", "gartype_Att"
+] + [c for c in regression_neighborhoods.columns if c.startswith("nbhd_")]
+
+year_features = regression_homes.select(regression_predictors).to_numpy()
+year_targets = regression_homes["yrbuilt"].to_numpy()
+year_split = GroupShuffleSplit(n_splits=1, test_size=0.30, random_state=42)
+year_train_rows, year_test_rows = next(year_split.split(
+    year_features, year_targets, groups=regression_homes["parcel"].to_numpy()
+))
+year_train_data, year_test_data = year_features[year_train_rows], year_features[year_test_rows]
+year_train_targets, year_test_targets = year_targets[year_train_rows], year_targets[year_test_rows]
+
+year_baseline = DummyRegressor(strategy="mean")
+year_regressor = RandomForestRegressor(n_estimators=100, random_state=42)
+year_results = []
+for name, model in [
+    ("Training-mean baseline", year_baseline),
+    ("Random forest regression", year_regressor)
+]:
+    model.fit(year_train_data, year_train_targets)
+    year_predictions = model.predict(year_test_data)
+    year_results.append({
+        "Model": name,
+        "MAE (years)": metrics.mean_absolute_error(year_test_targets, year_predictions),
+        "RMSE (years)": np.sqrt(metrics.mean_squared_error(year_test_targets, year_predictions)),
+        "R-squared": metrics.r2_score(year_test_targets, year_predictions)
+    })
+
+year_comparison = pl.DataFrame(year_results)
+print(f"Training records: {len(year_train_rows):,}; test records: {len(year_test_rows):,}")
+print(year_comparison.with_columns(pl.col(pl.Float64).round(3)))
+
+# The last predictions above are from the random forest regression model.
+year_prediction_data = {
+    "Actual year": year_test_targets,
+    "Predicted year": year_predictions
+}
+year_prediction_graph = (
+    ggplot(year_prediction_data, aes(x="Actual year", y="Predicted year"))
+    + geom_point(alpha=0.15, size=1, color="#2878A0")
+    + geom_abline(intercept=0, slope=1, linetype="dashed", color="#B64B39")
+    + scale_x_continuous(format=".0f")
+    + scale_y_continuous(format=".0f")
+    + coord_fixed(ratio=1)
+    + labs(
+        title="Predicting year built on held-out parcels",
+        subtitle="Points close to the dashed line have smaller prediction errors",
+        x="Actual year built", y="Predicted year built"
+    )
+)
+year_prediction_graph
+```

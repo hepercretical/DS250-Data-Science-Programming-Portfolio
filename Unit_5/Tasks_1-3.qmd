@@ -1,0 +1,704 @@
+---
+title: "Client Report - Star Wars for Dummies"
+subtitle: "Unit 5 Task 3"
+author: "Talmage Trebilcock"
+format:
+  html:
+    self-contained: true
+    page-layout: full
+    title-block-banner: true
+    toc: true
+    toc-depth: 3
+    toc-location: body
+    number-sections: false
+    html-math-method: katex
+    code-fold: true
+    code-summary: "Show the code"
+    code-overflow: wrap
+    code-copy: hover
+    code-tools:
+        source: false
+        toggle: true
+        caption: See code
+execute: 
+  warning: false
+    
+---
+
+```{python}
+import polars as pl 
+import numpy as np
+from lets_plot import *
+import polars.selectors as cs
+# add the additional libraries you need to import for ML here
+
+LetsPlot.setup_html(isolated_frame=True)
+
+data_url = "https://byuidatascience.github.io/DS250-Course-Polars/Data/StarWars_with_emails.csv"
+```
+
+<!-- The first 10 rows are not part of the datset we need.
+
+The columns headers are split across two rows. We need to clean and simplify the column headers-->
+
+```{python}
+# Read in and tidy up the first row
+a = pl.Series(pl.read_csv(data_url, skip_rows = 10, n_rows=1, has_header=False, encoding = 'utf8-lossy').row(0))
+# Note the non-aschii character in the column "Do you consider yourself to be a fan of the Expanded Universe". (column AF if you open it in Excel). 
+
+# BTW: Detecting what it is and where can be difficult
+
+# Lossy means that invalid utf8 values are replaced with � characters. When using other encodings than utf8 or utf8-lossy, the input is first decoded in memory with python. Defaults to utf8...ignore_errors = True does not replace the non-utf8 character with a blank space like you would hope
+
+a[2] = "seen_any" #simply overwrite the value at index 2
+
+# Rather than changing each column header manually,
+# here we use regex to apply changes more efficiently
+a = (
+  a.str.replace(r".+seen.+", "seen_")
+   .str.replace(r".+rank.+", "rank_")
+   .str.replace(r"(.+favorably.+)", "fav_")
+   .fill_null(strategy = "forward")
+
+   .str.replace("\uFFFD+", "") #this gets rid of the question marks in a diamond characters 
+   .str.strip_chars()
+   .str.to_lowercase()
+   .str.replace_all(" ", "_")
+   .str.replace(r"location(.+)", "location")
+
+)
+a[3] = "star_wars_fan"
+a[30] = "who_shot_first"
+a[31] = "know_expanded_universe"
+a[32] = "expanded_universe_fan"
+a[33] = "star_trek_fan"
+```
+
+<!-- Combine series q and a into one series to be used as column names-->
+
+```{python}
+b = pl.Series(pl.read_csv(data_url, skip_rows = 11, n_rows=1, has_header=False, encoding = 'utf8-lossy').row(0))
+
+b = (
+  b.str.replace(r"Star Wars: (Episode \w+) .+", "${1}")
+   .str.replace("Response", "")
+   .str.replace_all(" ", "_")
+   .fill_null("")
+   .str.strip_chars()
+)
+
+```
+
+```{python}
+#Now combine the two series, each of which contains part of the desired column header
+new_names = (a + b).to_list()
+
+# Read in the data, skipping over the column header rows
+# and use 'new_names' as the column headers
+df = pl.read_csv(data_url, skip_rows=12, has_header=False, new_columns = new_names )
+```
+
+
+<!-- Rather than a simple write up like we have been doing so far, this project requires a more structured approach. You will need to show you have completed the tasks, but will structure the report in a way that is more like a client report. The report will be structured as follows:
+
+ - Executive Summary: This is a high level overview of the analysis, including the problem statement, the data used, and the main findings. It should be concise and to the point, summarizing the key insights/recommendations without going into too much detail. These are usually bullet points, no graphs. PLEASE EXPLICITLY STATE IN THIS SECTION WHETHER YOU DID THE STRETCH OR NOT! 
+ - Methods: this is a high level overview of the methods used in the analysis. This should include an explanation of data preparation steps, especially how you dealt with each categorical variable and why. Showing the resulting or original distribution of variables may be helpful. Describe how you handled missing values and outliers. How did/might your decisions impact results?Explain any feature engineering steps you took. This is also where you will put the graphs you recreated to show you validated the dataset and that it matches the article.
+ - Results: this is a more in-depth explanation of results. A classification report and feature importance graphs belong here.
+ - Conclusion: this is where you will discuss the implication of the results, including any limitations of the analysis, and recommendations for actions/future work. It may feel repetitive to the executive summary, but it should be more detailed and include any additional insights you gained from the analysis. -->
+
+
+## Executive Summary
+
+The analysis of this Star Wars survey data has resulted in the successful extraction of respondent names and email domains from emails that include the relevant information.
+
+I did the stretch challenge.
+The analysis also validated the survey data from the graphs provided alongside the original article, ensuring that tthe data used in the analysis is accurate and reliable to the data used for the article.
+
+The data also proved effective at as much as a 66% success rate for determining if a respondant earns more or less that $50,000 per year based on their responses in the survey, excluding information that is not directly related to the survey questions about Star Wars.
+
+## Methods
+
+**Core Task 1 — Regex** 
+
+**1. Load the survey data.**
+The setup to load the survey uses the code provided above to clean the data and create column names. The data can then be read and used properly for the remaineder of the tasks.
+
+**2. Reconstruct respondent names.** 
+A regex is used in order to look at the patterns of different email addresses and extract the different parts of the email address that are the most likely to be the first and last names of the respondents. The regex looks for common patterns in the email addresses throughout the data.
+
+**3. Count responses by email domain.**
+Since the email_domain is extracted from the email address as part of the regex to reconstruct respondent names, those email domains can be counted up to see exactly how many of each domain was used in the survey by respondants.
+
+```{python}
+from IPython.display import display
+import polars as pl 
+import numpy as np
+import polars.selectors as cs
+
+data_url = "https://byuidatascience.github.io/DS250-Course-Polars/Data/StarWars_with_emails.csv"
+
+# Task 1: Load in the Star Wars Data
+a = pl.Series(pl.read_csv(data_url, skip_rows = 10, n_rows=1, has_header=False, encoding = 'utf8-lossy').row(0))
+
+a[2] = "seen_any"
+
+a = (
+  a.str.replace(r".+seen.+", "seen_")
+   .str.replace(r".+rank.+", "rank_")
+   .str.replace(r"(.+favorably.+)", "fav_")
+   .fill_null(strategy = "forward")
+
+   .str.replace("\uFFFD+", "")
+   .str.strip_chars()
+   .str.to_lowercase()
+   .str.replace_all(" ", "_")
+   .str.replace(r"location(.+)", "location")
+
+)
+a[3] = "star_wars_fan"
+a[30] = "who_shot_first"
+a[31] = "know_expanded_universe"
+a[32] = "expanded_universe_fan"
+a[33] = "star_trek_fan"
+
+b = pl.Series(pl.read_csv(data_url, skip_rows = 11, n_rows=1, has_header=False, encoding = 'utf8-lossy').row(0))
+
+b = (
+  b.str.replace(r"Star Wars: (Episode \w+) .+", "${1}")
+   .str.replace("Response", "")
+   .str.replace_all(" ", "_")
+   .fill_null("")
+   .str.strip_chars()
+)
+
+new_names = (a + b).to_list()
+
+df = pl.read_csv(data_url, skip_rows=12, has_header=False, new_columns = new_names )
+
+# Task 1: Remake the respondent names from the email column.
+email = pl.col("email").str.strip_chars()
+email_pattern = r"^([A-Za-z]+)(?:[._]|\d+)([A-Za-z]+)@([^@\s]+)$"
+first_part = email.str.extract(email_pattern, 1).str.to_titlecase()
+second_part = email.str.extract(email_pattern, 2).str.to_titlecase()
+given_name_first = email.str.contains(r"^[A-Za-z]+\.")
+
+remake_names = df.with_columns(
+    email.alias("email"),
+    pl.when(given_name_first).then(first_part).otherwise(second_part).alias("first_name"),
+    pl.when(given_name_first).then(second_part).otherwise(first_part).alias("last_name"),
+    email.str.extract(email_pattern, 3).str.to_lowercase().alias("email_domain"),
+)
+
+display(remake_names.select("email", "first_name", "last_name", "email_domain").head(5))
+
+# Task 1: Make a table that counts the number of times each domain is used.
+domain_counts = (
+    remake_names.group_by("email_domain")
+    .len(name="respondents")
+    .sort("respondents", descending=True)
+)
+display(domain_counts)
+```
+
+**Core Task 2 — Recording Variables to Prep for ML**
+
+**1. Filter to respondents who saw at least one film.**
+Filters out anybody who has not seen any films by checking the responses for each film title from the respondent. Keeping only the rows which the respondent has seen at least one film gives 835 respondents.
+
+**2. Recode survey responses for modeling.** 
+Age and household income use the lower bound of a range. Ages 30–44 become 30, and ages over 60 become 61. Income $50,000–$99,999 becomes 50,000. 
+
+Education is ordered from 0 (less than high school) to 4 (graduate degree). Making it easier for machine learning to tell if educaiton is higher or lower.
+
+Character ratings range from 0 (very unfavorable) to 4 (very favorable), with neutral at 2. This like education, helps the machine learning to tell if the character rating is higher or lower.
+
+Data that doesn't fit the specified ranges or rules is left missing.
+
+```{python}
+from IPython.display import display
+import polars as pl 
+import numpy as np
+import polars.selectors as cs
+
+data_url = "https://byuidatascience.github.io/DS250-Course-Polars/Data/StarWars_with_emails.csv"
+
+# Task 1: Load in the Star Wars Data
+a = pl.Series(pl.read_csv(data_url, skip_rows = 10, n_rows=1, has_header=False, encoding = 'utf8-lossy').row(0))
+
+a[2] = "seen_any"
+
+a = (
+  a.str.replace(r".+seen.+", "seen_")
+   .str.replace(r".+rank.+", "rank_")
+   .str.replace(r"(.+favorably.+)", "fav_")
+   .fill_null(strategy = "forward")
+
+   .str.replace("\uFFFD+", "")
+   .str.strip_chars()
+   .str.to_lowercase()
+   .str.replace_all(" ", "_")
+   .str.replace(r"location(.+)", "location")
+
+)
+a[3] = "star_wars_fan"
+a[30] = "who_shot_first"
+a[31] = "know_expanded_universe"
+a[32] = "expanded_universe_fan"
+a[33] = "star_trek_fan"
+
+b = pl.Series(pl.read_csv(data_url, skip_rows = 11, n_rows=1, has_header=False, encoding = 'utf8-lossy').row(0))
+
+b = (
+  b.str.replace(r"Star Wars: (Episode \w+) .+", "${1}")
+   .str.replace("Response", "")
+   .str.replace_all(" ", "_")
+   .fill_null("")
+   .str.strip_chars()
+)
+
+new_names = (a + b).to_list()
+
+df = pl.read_csv(data_url, skip_rows=12, has_header=False, new_columns = new_names )
+
+# Task 2: Filter the data to 835 respondents that have seen at least one film.
+viewers = df.filter(pl.any_horizontal(cs.starts_with("seen_Episode_").is_not_null()))
+print(f"Respondents who selected at least one film: {viewers.height:,}")
+
+# Task 2: Begin to clean and format the data so that it can be used in a machine learning model.
+age_bounds = {"18-29": 18, "30-44": 30, "45-60": 45, "> 60": 61}
+education_levels = {
+    "Less than high school degree": 0,
+    "High school degree": 1,
+    "Some college or Associate degree": 2,
+    "Bachelor degree": 3,
+    "Graduate degree": 4,
+}
+favorability_scores = {
+    "Very unfavorably": 0,
+    "Somewhat unfavorably": 1,
+    "Neither favorably nor unfavorably (neutral)": 2,
+    "Somewhat favorably": 3,
+    "Very favorably": 4,
+    "Unfamiliar (N/A)": None,
+}
+favorability_columns = viewers.select(cs.starts_with("fav_")).columns
+
+# Extract the first dollar amount to get the lower bound of each income range.
+recoded = viewers.with_columns(
+    pl.col("age").replace_strict(age_bounds, return_dtype=pl.Int64).alias("age_lower_bound"),
+    pl.col("education").replace_strict(education_levels, return_dtype=pl.Int8).alias("education_level"),
+    pl.col("household_income").str.extract(r"^\$([\d,]+)", 1)
+    .str.replace_all(",", "").cast(pl.Int64).alias("income_lower_bound"),
+    pl.col(favorability_columns).replace_strict(favorability_scores, return_dtype=pl.Int8)
+    .name.suffix("_score"),
+).drop("age", "education", "household_income", *favorability_columns)
+
+display(recoded.select(
+    "age_lower_bound", "education_level", "income_lower_bound",
+    "fav_Han_Solo_score", "fav_Jar_Jar_Binks_score",
+).head(5))
+```
+
+**Core Task 3 — Star Wars for Dummies**
+
+**1. Prepare the predictors and target.** 
+Only 674 reported household income. The data is now read as 0 for income below $50,000 and 1 for income of $50,000 or more. The model excludes the 161 viewers with unknown income, as well as respondent identifiers, contact fields, and the income amount used to create the target. The preprocessing pipeline one-hot encodes every remaining text predictor. A missing text response gets its own category. Missing numeric values use training-set medians.
+
+**2. Train and evaluate the model.** 
+The random forest with a 70/30 split preserves similar income-group proportions in both sets. The model learns the encoding, imputation, and trees from the training responses. It correctly classified 134 of 203 responses, 66.0% accuracy.
+
+```{python}
+from IPython.display import display
+import polars as pl 
+import numpy as np
+import polars.selectors as cs
+
+from sklearn.compose import ColumnTransformer
+from sklearn.dummy import DummyClassifier
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.impute import SimpleImputer
+from sklearn.model_selection import train_test_split
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import OneHotEncoder
+
+data_url = "https://byuidatascience.github.io/DS250-Course-Polars/Data/StarWars_with_emails.csv"
+
+# Task 1: Load in the Star Wars Data
+a = pl.Series(pl.read_csv(data_url, skip_rows = 10, n_rows=1, has_header=False, encoding = 'utf8-lossy').row(0))
+
+a[2] = "seen_any"
+
+a = (
+  a.str.replace(r".+seen.+", "seen_")
+   .str.replace(r".+rank.+", "rank_")
+   .str.replace(r"(.+favorably.+)", "fav_")
+   .fill_null(strategy = "forward")
+
+   .str.replace("\uFFFD+", "")
+   .str.strip_chars()
+   .str.to_lowercase()
+   .str.replace_all(" ", "_")
+   .str.replace(r"location(.+)", "location")
+
+)
+a[3] = "star_wars_fan"
+a[30] = "who_shot_first"
+a[31] = "know_expanded_universe"
+a[32] = "expanded_universe_fan"
+a[33] = "star_trek_fan"
+
+b = pl.Series(pl.read_csv(data_url, skip_rows = 11, n_rows=1, has_header=False, encoding = 'utf8-lossy').row(0))
+
+b = (
+  b.str.replace(r"Star Wars: (Episode \w+) .+", "${1}")
+   .str.replace("Response", "")
+   .str.replace_all(" ", "_")
+   .fill_null("")
+   .str.strip_chars()
+)
+
+new_names = (a + b).to_list()
+
+df = pl.read_csv(data_url, skip_rows=12, has_header=False, new_columns = new_names )
+
+# Task 2: Filter the data to 835 respondents that have seen at least one film.
+viewers = df.filter(pl.any_horizontal(cs.starts_with("seen_Episode_").is_not_null()))
+
+# Task 2: Begin to clean and format the data so that it can be used in a machine learning model.
+age_bounds = {"18-29": 18, "30-44": 30, "45-60": 45, "> 60": 61}
+education_levels = {
+    "Less than high school degree": 0,
+    "High school degree": 1,
+    "Some college or Associate degree": 2,
+    "Bachelor degree": 3,
+    "Graduate degree": 4,
+}
+favorability_scores = {
+    "Very unfavorably": 0,
+    "Somewhat unfavorably": 1,
+    "Neither favorably nor unfavorably (neutral)": 2,
+    "Somewhat favorably": 3,
+    "Very favorably": 4,
+    "Unfamiliar (N/A)": None,
+}
+favorability_columns = viewers.select(cs.starts_with("fav_")).columns
+
+# Extract the first dollar amount to get the lower bound of each income range.
+recoded = viewers.with_columns(
+    pl.col("age").replace_strict(age_bounds, return_dtype=pl.Int64).alias("age_lower_bound"),
+    pl.col("education").replace_strict(education_levels, return_dtype=pl.Int8).alias("education_level"),
+    pl.col("household_income").str.extract(r"^\$([\d,]+)", 1)
+    .str.replace_all(",", "").cast(pl.Int64).alias("income_lower_bound"),
+    pl.col(favorability_columns).replace_strict(favorability_scores, return_dtype=pl.Int8)
+    .name.suffix("_score"),
+).drop("age", "education", "household_income", *favorability_columns)
+
+# Task 3: Finish prepping the data for machine learning.
+# Create the target from known income, then remove all fields that would reveal it.
+model_data = (
+    recoded.filter(pl.col("income_lower_bound").is_not_null())
+    .with_columns(
+        (pl.col("income_lower_bound") >= 50_000).cast(pl.Int8).alias("income_at_least_50k")
+    )
+    .drop("respondentid", "email", "income_lower_bound")
+    .drop("first_name", "last_name", "email_domain", strict=False)
+)
+target = model_data["income_at_least_50k"].to_numpy()
+predictors = model_data.drop("income_at_least_50k")
+numeric_columns = predictors.select(cs.numeric()).columns
+categorical_columns = predictors.select(cs.string()).columns
+predictors = predictors.with_columns(pl.col(categorical_columns).fill_null("Missing"))
+
+preprocessor = ColumnTransformer([
+    ("numeric", SimpleImputer(strategy="median", add_indicator=True), numeric_columns),
+    ("categorical", OneHotEncoder(handle_unknown="ignore"), categorical_columns),
+])
+
+# Task 3: Build a machine learning model that predicts whether a person has a Household Income $50,000 or greater with at least 55% accuracy. Describe your model and report the accuracy.
+x_train, x_test, y_train, y_test = train_test_split(
+    predictors, target, test_size=0.30, stratify=target, random_state=42,
+)
+
+model = Pipeline([
+    ("preprocessing", preprocessor),
+    ("forest", RandomForestClassifier(n_estimators=300, min_samples_leaf=5, random_state=42)),
+])
+model.fit(x_train, y_train)
+test_accuracy = model.score(x_test, y_test)
+
+baseline = DummyClassifier(strategy="most_frequent").fit(x_train, y_train)
+baseline_accuracy = baseline.score(x_test, y_test)
+
+print(f"Training responses: {len(y_train)}")
+print(f"Test responses: {len(y_test)}")
+print(f"Random forest test accuracy: {test_accuracy:.1%}")
+print(f"Majority-class baseline accuracy: {baseline_accuracy:.1%}")
+```
+
+## Results
+
+**Respondent contacts.**
+The first table shows the first five inferred names and email addresses. The domain counts cover all 1,186 course-provided addresses. This suggests that the survey's data can be effective in extracting information from the respondents.
+
+**Survey validation.**
+The character chart uses the 834 respondents who rated at least one character. Each percentage uses the number of responses for that character, including “Unfamiliar.” The viewing chart uses the 835 respondents who checked at least one film. The local data give 673 of 835 viewers for *The Phantom Menace*, or 80.6% (81% rounded), compared with 80% in the supplied figure. The other five viewing percentages and all 56 rounded character percentages match the figures.
+
+**Household income predictions.**
+The random forest reached 66.0% accuracy on 203 held-out responses, compared with 64.0% for the majority-class baseline. The sample shows the actual and predicted income groups, plus the model’s estimated probability of income at or above $50,000. Respondent IDs identify the sample rows and are excluded from the predictors. This shows that the data from the survey suggests a minor link to income as how respondants answered the questions can help a machine learning model predict if a respondant earns more or less than $50,000 per year with a 66% success rate which is better than a 50% rate if blind guessing was involved.
+
+```{python}
+from IPython.display import display
+import polars as pl 
+import numpy as np
+from lets_plot import *
+import polars.selectors as cs
+
+from sklearn.compose import ColumnTransformer
+from sklearn.dummy import DummyClassifier
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.impute import SimpleImputer
+from sklearn.model_selection import train_test_split
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import OneHotEncoder
+
+LetsPlot.setup_html(isolated_frame=True)
+
+data_url = "https://byuidatascience.github.io/DS250-Course-Polars/Data/StarWars_with_emails.csv"
+
+# Task 1: Load in the Star Wars Data
+a = pl.Series(pl.read_csv(data_url, skip_rows = 10, n_rows=1, has_header=False, encoding = 'utf8-lossy').row(0))
+
+a[2] = "seen_any"
+
+a = (
+  a.str.replace(r".+seen.+", "seen_")
+   .str.replace(r".+rank.+", "rank_")
+   .str.replace(r"(.+favorably.+)", "fav_")
+   .fill_null(strategy = "forward")
+
+   .str.replace("\uFFFD+", "")
+   .str.strip_chars()
+   .str.to_lowercase()
+   .str.replace_all(" ", "_")
+   .str.replace(r"location(.+)", "location")
+
+)
+a[3] = "star_wars_fan"
+a[30] = "who_shot_first"
+a[31] = "know_expanded_universe"
+a[32] = "expanded_universe_fan"
+a[33] = "star_trek_fan"
+
+b = pl.Series(pl.read_csv(data_url, skip_rows = 11, n_rows=1, has_header=False, encoding = 'utf8-lossy').row(0))
+
+b = (
+  b.str.replace(r"Star Wars: (Episode \w+) .+", "${1}")
+   .str.replace("Response", "")
+   .str.replace_all(" ", "_")
+   .fill_null("")
+   .str.strip_chars()
+)
+
+new_names = (a + b).to_list()
+
+df = pl.read_csv(data_url, skip_rows=12, has_header=False, new_columns = new_names )
+
+# Extract the contact fields and show the same five-row preview used in Methods.
+email = pl.col("email").str.strip_chars()
+email_pattern = r"^([A-Za-z]+)(?:[._]|\d+)([A-Za-z]+)@([^@\s]+)$"
+first_part = email.str.extract(email_pattern, 1).str.to_titlecase()
+second_part = email.str.extract(email_pattern, 2).str.to_titlecase()
+given_name_first = email.str.contains(r"^[A-Za-z]+\.")
+contacts = df.select(
+    email.alias("email"),
+    pl.when(given_name_first).then(first_part).otherwise(second_part).alias("first_name"),
+    pl.when(given_name_first).then(second_part).otherwise(first_part).alias("last_name"),
+    email.str.extract(email_pattern, 3).str.to_lowercase().alias("email_domain"),
+)
+print(f"Email Extractions ({contacts.height:,} extracted addresses)")
+display(contacts.head(5))
+print("Respondents by email domain")
+display(contacts.group_by("email_domain").len(name="respondents").sort("respondents", descending=True))
+
+# Task 2: Filter the data to 835 respondents that have seen at least one film.
+viewers = df.filter(pl.any_horizontal(cs.starts_with("seen_Episode_").is_not_null()))
+
+# Use the original rating categories so unfamiliar answers are counted separately.
+rating_questions = df.select(cs.starts_with("fav_")).columns
+character_ratings = df.select(rating_questions).filter(
+    pl.any_horizontal(pl.all().is_not_null())
+)
+rating_groups = {
+    "Favorable": ["Very favorably", "Somewhat favorably"],
+    "Neutral": ["Neither favorably nor unfavorably (neutral)"],
+    "Unfavorable": ["Very unfavorably", "Somewhat unfavorably"],
+    "Unfamiliar": ["Unfamiliar (N/A)"],
+}
+rating_colors = ["#7AAE45", "#008FC5", "#E83F26", "#9C9C9C"]
+character_shares = []
+for column in rating_questions:
+    character = column.removeprefix("fav_").replace("_", " ").replace("R2 D2", "R2-D2")
+    responses = character_ratings[column].drop_nulls()
+    for group, values in rating_groups.items():
+        percent = 100 * responses.is_in(values).mean()
+        character_shares.append({
+            "character": character, "group": group, "percent": percent, "label": f"{percent:.0f}%",
+        })
+character_shares = pl.DataFrame(character_shares)
+character_order = (
+    character_shares.filter(pl.col("group") == "Favorable").sort("percent")["character"].to_list()
+)
+
+chart_theme = theme(
+    plot_background=element_rect(fill="#EEEEEE", color="#EEEEEE"),
+    panel_background=element_rect(fill="#EEEEEE", color="#EEEEEE"),
+)
+rating_panels = []
+for group, color in zip(rating_groups, rating_colors):
+    panel_data = character_shares.filter(pl.col("group") == group)
+    panel = (
+        ggplot(panel_data.to_dict(as_series=False), aes(x="percent", y="character"))
+        + geom_bar(stat="identity", orientation="y", fill=color, size=0, width=0.8)
+        + geom_text(aes(label="label"), hjust=0, nudge_x=5, nudge_unit="px", size=8)
+        + scale_x_continuous(limits=[0, 118], expand=[0, 0])
+        + scale_y_discrete(limits=character_order)
+        + ggtitle(group)
+        + theme_void()
+        + chart_theme
+        + theme(plot_title=element_text(size=13, face="bold"))
+    )
+    if group == "Favorable":
+        panel += theme(axis_text_y=element_text(size=11, color="#333333"))
+    rating_panels.append(panel)
+
+favorability_chart = (
+    gggrid(rating_panels, ncol=4, widths=[1.9, 1, 1, 1], hspace=6)
+    + ggtitle("‘Star Wars’ Character Favorability Ratings",
+              f"By {character_ratings.height} respondents")
+    + chart_theme
+    + theme(plot_title=element_text(size=17, face="bold"))
+    + ggsize(900, 570)
+)
+display(favorability_chart)
+
+# The six checked-box counts share the same denominator of 835 viewers.
+films = [
+    "The Phantom Menace", "Attack of the Clones", "Revenge of the Sith",
+    "A New Hope", "The Empire Strikes Back", "Return of the Jedi",
+]
+view_counts = viewers.select(cs.starts_with("seen_Episode_").is_not_null().sum()).row(0)
+view_percentages = [100 * count / viewers.height for count in view_counts]
+film_shares = {
+    "film": films,
+    "percent": view_percentages,
+    "label": [f"{percent:.0f}%" for percent in view_percentages],
+}
+viewing_chart = (
+    ggplot(film_shares, aes(x="percent", y="film"))
+    + geom_bar(stat="identity", orientation="y", fill="#008FC5", size=0, width=0.78)
+    + geom_text(aes(label="label"), hjust=0, nudge_x=5, nudge_unit="px", size=10)
+    + scale_x_continuous(limits=[0, 100], expand=[0, 0])
+    + scale_y_discrete(limits=films[::-1])
+    + ggtitle("Which ‘Star Wars’ Movies Have You Seen?",
+              f"Of {viewers.height} respondents who have seen any film")
+    + theme_void()
+    + chart_theme
+    + theme(plot_title_position="plot", axis_text_y=element_text(size=13, color="#333333"),
+            plot_title=element_text(size=17, face="bold"))
+    + ggsize(830, 340)
+)
+display(viewing_chart)
+
+# Task 2: Begin to clean and format the data so that it can be used in a machine learning model.
+age_bounds = {"18-29": 18, "30-44": 30, "45-60": 45, "> 60": 61}
+education_levels = {
+    "Less than high school degree": 0,
+    "High school degree": 1,
+    "Some college or Associate degree": 2,
+    "Bachelor degree": 3,
+    "Graduate degree": 4,
+}
+favorability_scores = {
+    "Very unfavorably": 0,
+    "Somewhat unfavorably": 1,
+    "Neither favorably nor unfavorably (neutral)": 2,
+    "Somewhat favorably": 3,
+    "Very favorably": 4,
+    "Unfamiliar (N/A)": None,
+}
+favorability_columns = viewers.select(cs.starts_with("fav_")).columns
+
+# Extract the first dollar amount to get the lower bound of each income range.
+recoded = viewers.with_columns(
+    pl.col("age").replace_strict(age_bounds, return_dtype=pl.Int64).alias("age_lower_bound"),
+    pl.col("education").replace_strict(education_levels, return_dtype=pl.Int8).alias("education_level"),
+    pl.col("household_income").str.extract(r"^\$([\d,]+)", 1)
+    .str.replace_all(",", "").cast(pl.Int64).alias("income_lower_bound"),
+    pl.col(favorability_columns).replace_strict(favorability_scores, return_dtype=pl.Int8)
+    .name.suffix("_score"),
+).drop("age", "education", "household_income", *favorability_columns)
+
+# Task 3: Finish prepping the data for machine learning.
+# Keep the survey ID for the output table only.
+labeled_viewers = recoded.filter(pl.col("income_lower_bound").is_not_null())
+model_data = (
+    labeled_viewers
+    .with_columns(
+        (pl.col("income_lower_bound") >= 50_000).cast(pl.Int8).alias("income_at_least_50k")
+    )
+    .drop("respondentid", "email", "income_lower_bound")
+    .drop("first_name", "last_name", "email_domain", strict=False)
+)
+target = model_data["income_at_least_50k"].to_numpy()
+predictors = model_data.drop("income_at_least_50k")
+numeric_columns = predictors.select(cs.numeric()).columns
+categorical_columns = predictors.select(cs.string()).columns
+predictors = predictors.with_columns(pl.col(categorical_columns).fill_null("Missing"))
+
+preprocessor = ColumnTransformer([
+    ("numeric", SimpleImputer(strategy="median", add_indicator=True), numeric_columns),
+    ("categorical", OneHotEncoder(handle_unknown="ignore"), categorical_columns),
+])
+
+# Task 3: Build a machine learning model that predicts whether a person has a Household Income $50,000 or greater with at least 55% accuracy. Describe your model and report the accuracy.
+x_train, x_test, y_train, y_test, _, test_ids = train_test_split(
+    predictors, target, labeled_viewers["respondentid"].to_numpy(),
+    test_size=0.30, stratify=target, random_state=42,
+)
+
+model = Pipeline([
+    ("preprocessing", preprocessor),
+    ("forest", RandomForestClassifier(n_estimators=300, min_samples_leaf=5, random_state=42)),
+])
+model.fit(x_train, y_train)
+test_accuracy = model.score(x_test, y_test)
+
+baseline = DummyClassifier(strategy="most_frequent").fit(x_train, y_train)
+baseline_accuracy = baseline.score(x_test, y_test)
+
+print(f"Random forest test accuracy: {test_accuracy:.1%}")
+print(f"Majority-class baseline accuracy: {baseline_accuracy:.1%}")
+print("Household income predictions for the first five held-out responses")
+income_labels = np.array(["Below $50,000", "$50,000 or more"])
+prediction_sample = pl.DataFrame({
+    "Respondent ID": test_ids[:5],
+    "Reported income group": income_labels[y_test[:5]],
+    "Predicted income group": income_labels[model.predict(x_test[:5])],
+    "Estimated probability of $50,000 or more": [
+        f"{probability:.1%}" for probability in model.predict_proba(x_test[:5])[:, 1]
+    ],
+})
+display(prediction_sample)
+
+```
+
+## Conclusion
+In conclusion, the analysis of the Star Wars survey data has shown that email addresses can be effectively used to extract data from respondents that they otherwise may not have relized could be stored and used before and it can all be extracted and used relatively easily with the use of regex.
+
+The almost perfect reproduction of the original article's graphs and percentages validates that the data used in this analysis is accurate to the data used for the article and is reliable to continue being used for our machine learning model.
+
+The machine learning model was, while not perfect or highly reliable in it, can consistently predict at a 66% sucess rate if a respondant earns more or less than $50,000 per year based on their responses to the survey questions. This is better than a 50% success rate if blind guessing was involved.
+
+However, there are some respondents who did not report their household income. The implication of this is that with the right set of data that is highly accurate and reliable in it's predictions, if you were a respondant who, for privacy reasons, chose to withhold from answering specific questions, could still be predicted based on your other responses and the responses of somebody simmilar to you. This, combined with the information that can be extracted from your email address depending on how you chose your email address, could lead to information that you chose to withhold in a survery being linked to you reguardless through your email and similarities in responses to others who participated in the survey.
+
+I think that this is an interesting concept and wonder if it get used a lot to profile people and track potential data about them even if they opt our of providing the information that is being sought, for example, for targeting ads or other marketing purposes.

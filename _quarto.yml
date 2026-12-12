@@ -3,18 +3,18 @@ project:
   output-dir: docs
 
 website:
-  title: "Your_Name - Data Science Portfolio"
+  title: "Talmage Trebilcock - Data Science Portfolio"
   favicon: Images/favicon.png
   back-to-top-navigation: true
-  repo-url: https://github.com/username/username.github.io
+  repo-url: https://github.com/hepercretical/DS250-Data-Science-Programming-Portfolio
   #repo-actions: [issue] #if you want to allow others to report issues on your site uncomment this line
 
   page-footer: 
     border: true
-    left: "Your_Name 2024©"
+    left: "Talmage Trebilcock 2024©"
     right: 
       - icon: linkedin
-        href: Your_LinkedIn_URL
+        href: https://www.linkedin.com/in/trebilcock/
 
   navbar:
     background: primary
@@ -24,115 +24,115 @@ website:
         file: index.qmd
       - text: "My Resume"
         file: resume.qmd
-      - text: "Data Cleansing"
-        file: cleansing.qmd
-      - text: "Data Exploration"
-        file: exploration.qmd
-      - text: "Story Telling"
-        file: story_telling.qmd
-      - text: "Machine Learning"
-        file: ml.qmd
-      - text: "Full Stack"
-        file: full_stack.qmd
-      - text: "Competitions"
-        file: competition.qmd
+      - text: "Unit 1"
+        file: Unit_1.qmd
+      - text: "Unit 2"
+        file: Unit_2.qmd
+      - text: "Unit 3"
+        file: Unit_3.qmd
+      - text: "Unit 4"
+        file: Unit_4.qmd
+      - text: "Unit 5"
+        file: Unit_5.qmd
+      - text: "Stretch Challenges"
+        file: stretch.qmd
   
   # learn more about navication here https://quarto.org/docs/websites/website-navigation.html
   # comment out any of the sections below to turn off the sidebar
 
   sidebar: 
-    - title: "Data Cleansing"
+    - title: "Unit 1 - Data Basics and Plotting"
       style: "docked"
       background: light
       contents:
-        - text: "Data Cleansing"
-          file: cleansing.qmd
+        - text: "Unit 1"
+          file: Unit_1.qmd
         - text: "---"
-        - text: "Project 1"
-          file: Cleansing_Projects/project1.qmd
+        - text: "Task 1"
+          file: Unit_1/Task_1.qmd
         - text: "---"
-        - text: "Project 2"
-          file: Cleansing_Projects/project2.qmd
+        - text: "Task 2"
+          file: Unit_1/Task_2.qmd
         - text: "---"
-        - text: "Project 3"
-          file: Cleansing_Projects/project3.qmd
+        - text: "Task 3"
+          file: Unit_1/Task_3.qmd
         - text: "---"
-    - title: "Data Exploration"
+    - title: "Unit 2 - JSON and Data Wrangling"
       style: "docked"
       background: light
       contents:
-        - text: "Data Exploration"
-          file: exploration.qmd
+        - text: "Unit 2"
+          file: Unit_2.qmd
         - text: "---"
-        - text: "Project 1"
-          file: Cleansing_Exploration/project1.qmd
+        - text: "Task 1"
+          file: Unit_2/Task_1.qmd
         - text: "---"
-        - text: "Project 2"
-          file: Cleansing_Exploration/project2.qmd
+        - text: "Task 2"
+          file: Unit_2/Task_2.qmd
         - text: "---"
-        - text: "Project 3"
-          file: Cleansing_Exploration/project3.qmd
+        - text: "Task 3"
+          file: Unit_2/Task_3.qmd
         - text: "---"
-    - title: "Story Telling"
+    - title: "Unit 3 - Relational Data and Grouping"
       style: "docked"
       background: light
       contents:
-        - text: "Story Telling"
-          file: story_telling.qmd
+        - text: "Unit 3"
+          file: Unit_3.qmd
         - text: "---"
-        - text: "Project 1"
-          file: Story_Telling/project1.qmd
+        - text: "Task 1"
+          file: Unit_3/Task_1.qmd
         - text: "---"
-        - text: "Project 2"
-          file: Story_Telling/project2.qmd
+        - text: "Task 2"
+          file: Unit_3/Task_2.qmd
         - text: "---"
-        - text: "Project 3"
-          file: Story_Telling/project3.qmd
+        - text: "Task 3"
+          file: Unit_3/Task_3.qmd
         - text: "---"
-    - title: "Machine Learning"
+    - title: "Unit 4 - Machine Learning Basics"
       style: "docked"
       background: light
       contents:
-        - text: "Machine Learning"
-          file: ml.qmd
+        - text: "Unit 4"
+          file: Unit_4.qmd
         - text: "---"
-        - text: "Project 1"
-          file: Machine_Learning/project1.qmd
+        - text: "Task 1"
+          file: Unit_4/Task_1.qmd
         - text: "---"
-        - text: "Project 2"
-          file: Machine_Learning/project2.qmd
+        - text: "Task 2"
+          file: Unit_4/Task_2.qmd
         - text: "---"
-        - text: "Project 3"
-          file: Machine_Learning/project3.qmd
+        - text: "Task 3"
+          file: Unit_4/Task_3.qmd
         - text: "---"
-    - title: "Full Stack"
+    - title: "Unit 5 - Regex and Validation"
       style: "docked"
       background: light
       contents:
-        - text: "Full Stack"
-          file: full_stack.qmd
+        - text: "Unit 5"
+          file: Unit_5.qmd
         - text: "---"
-        - text: "Project 1"
-          file: Full_Stack/project1.qmd
+        - text: "Tasks 1, 2, and 3"
+          file: Unit_5/Tasks_1-3.qmd
         - text: "---"
-        - text: "Project 2"
-          file: Full_Stack/project2.qmd
-        - text: "---"
-    - title: "Competition"
+    - title: "Stretch Challenges"
       style: "docked"
       background: light
       contents:
-        - text: "Competition"
-          file: competition.qmd
+        - text: "Stretch Challenges"
+          file: Stretch.qmd
         - text: "---"
-        - text: "Project 1"
-          file: Competition/project1.qmd
+        - text: "Stretch 1"
+          file: Stretch/Unit_1.qmd
         - text: "---"
-        - text: "Project 2"
-          file: Competition/project2.qmd
+        - text: "Stretch 2"
+          file: Stretch/Unit_2.qmd
         - text: "---"
-        - text: "Project 3"
-          file: Competition/project3.qmd
+        - text: "Stretch 3"
+          file: Stretch/Unit_3.qmd
+        - text: "---"
+        - text: "Stretch 4"
+          file: Stretch/Unit_4.qmd
         - text: "---"
 
   
